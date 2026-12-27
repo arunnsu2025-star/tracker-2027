@@ -1,0 +1,3258 @@
+<!doctype html>
+<html lang="en" data-accent="pink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rebuild 2027 — Personal Life Planner &amp; Tracker</title>
+<meta name="description" content="A personal life planner to track daily tasks, habits, mood, focus time, goals, milestones, calendar plans, and yearly insights — with optional multi-device sync.">
+<meta name="theme-color" content="#090709">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rebuild 2027">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230b080a'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23f26aa5' stroke-width='6'/%3E%3Cpath d='M23 33l6 6 12-13' fill='none' stroke='%23f7c6da' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%230b080a'/%3E%3Ccircle cx='90' cy='90' r='54' fill='none' stroke='%23f26aa5' stroke-width='16'/%3E%3Cpath d='M65 92l17 17 34-36' fill='none' stroke='%23f7c6da' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* ===== Design System: Obsidian Clear Glass + Soft Accent ===== */
+:root {
+  color-scheme: dark;
+  --bg: #090709;
+  --surface: rgba(255, 255, 255, .055);
+  --surface-strong: rgba(255, 255, 255, .09);
+  --glass: linear-gradient(160deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .028));
+  --glass-modal: rgba(22, 16, 20, .88);
+  --edge: inset 0 1px 0 rgba(255, 255, 255, .2), inset 0 -1px 0 rgba(255, 255, 255, .04);
+  --line: rgba(255, 255, 255, .12);
+  --line-soft: rgba(255, 255, 255, .07);
+  --ink: #fcf0f5;
+  --ink-soft: #e2cfd8;
+  --mute: #b59ea9;
+  --danger: #ff6b81;
+  --warn: #f4b860;
+  --ok: #6ee7b7;
+
+  /* Default Pink Accent */
+  --accent: #f26aa5;
+  --accent-soft: #f7c6da;
+  --accent-ink: #1c0310;
+  --glow-1: rgba(242, 106, 165, .28);
+  --glow-2: rgba(242, 106, 165, .16);
+  --accent-dim: rgba(242, 106, 165, .18);
+  --accent-ring: rgba(242, 106, 165, .26);
+
+  /* Mood scale */
+  --m0: #ff4f98;
+  --m1: #ff9fc4;
+  --m2: #fbeef4;
+  --m3: #a8929d;
+  --m4: #65505b;
+
+  /* Type & Motion */
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --spring: cubic-bezier(.32, 1.25, .5, 1);
+  --ease: cubic-bezier(.22, .9, .3, 1);
+  --radius-card: 24px;
+  --radius-pill: 999px;
+}
+
+html[data-accent="rose"] {
+  --accent: #fb7185; --accent-soft: #fecdd3; --accent-ink: #22060c;
+  --glow-1: rgba(251, 113, 133, .28); --glow-2: rgba(251, 113, 133, .15);
+  --accent-dim: rgba(251, 113, 133, .18); --accent-ring: rgba(251, 113, 133, .28);
+}
+html[data-accent="coral"] {
+  --accent: #ff8c69; --accent-soft: #ffd4c6; --accent-ink: #260b03;
+  --glow-1: rgba(255, 140, 105, .26); --glow-2: rgba(255, 140, 105, .14);
+  --accent-dim: rgba(255, 140, 105, .18); --accent-ring: rgba(255, 140, 105, .26);
+}
+html[data-accent="sky"] {
+  --accent: #67b7ff; --accent-soft: #cde8ff; --accent-ink: #041628;
+  --glow-1: rgba(103, 183, 255, .24); --glow-2: rgba(103, 183, 255, .13);
+  --accent-dim: rgba(103, 183, 255, .18); --accent-ring: rgba(103, 183, 255, .26);
+}
+html[data-accent="mint"] {
+  --accent: #5eead4; --accent-soft: #ccfbf1; --accent-ink: #04211c;
+  --glow-1: rgba(94, 234, 212, .22); --glow-2: rgba(94, 234, 212, .12);
+  --accent-dim: rgba(94, 234, 212, .16); --accent-ring: rgba(94, 234, 212, .24);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  background: var(--bg);
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font: 15px/1.52 var(--sans);
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(30% 28% at 72% 22%, var(--glow-1), transparent 70%),
+    radial-gradient(32% 28% at 24% 76%, var(--glow-2), transparent 70%),
+    radial-gradient(24% 22% at 48% 48%, rgba(255, 255, 255, .05), transparent 70%);
+  animation: drift 24s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to { transform: translate3d(-6%, 4%, 0) rotate(7deg) scale(1.07); }
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  margin: 0;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(1.65rem, 4.5vw, 2.25rem); font-weight: 700; }
+h2 { font-size: 1.15rem; font-weight: 600; }
+h3 { font-size: 1rem; font-weight: 600; }
+p { margin: 0; }
+button, input, textarea, select { font: inherit; color: inherit; }
+
+/* Controls */
+button, .btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .07);
+  box-shadow: var(--edge);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .22s var(--spring), background .2s, border-color .2s, opacity .2s;
+}
+button:hover, .btn:hover { border-color: var(--accent); background: rgba(255, 255, 255, .11); }
+button:active, .btn:active { transform: scale(.95); }
+button:disabled { opacity: .35; cursor: default; transform: none; }
+button.primary, .btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  box-shadow: none;
+}
+button.primary:hover { filter: brightness(1.06); }
+button.ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--mute);
+  padding: 6px 10px;
+}
+button.ghost:hover { color: var(--ink); background: rgba(255, 255, 255, .06); border-color: transparent; }
+button.danger { color: var(--danger); border-color: rgba(255, 107, 129, .35); background: rgba(255, 107, 129, .08); }
+button.danger:hover { border-color: var(--danger); background: rgba(255, 107, 129, .16); }
+button.sm { min-height: 31px; padding: 3px 11px; font-size: .82rem; }
+button.icon { width: 38px; min-width: 38px; padding: 0; }
+button.icon.sm { width: 31px; min-width: 31px; }
+button.text {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 10px;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 4px 2px;
+  min-height: 0;
+  white-space: normal;
+}
+button.text:hover { background: none; color: var(--accent-soft); }
+
+:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+
+input[type=text], input[type=password], input[type=url], input[type=date], input[type=time], input[type=number], textarea, select {
+  width: 100%;
+  min-width: 0;
+  background: rgba(0, 0, 0, .32);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 9px 12px;
+  color: var(--ink);
+  transition: border-color .2s, box-shadow .2s;
+}
+select option { background: #1a1216; color: var(--ink); }
+input:focus, textarea:focus, select:focus {
+  outline: 0;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+textarea { resize: vertical; min-height: 112px; line-height: 1.55; }
+input[type=checkbox] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
+  border: 1.8px solid rgba(255, 255, 255, .34);
+  background: rgba(0, 0, 0, .2);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  margin: 0;
+  flex: none;
+  transition: background .2s, border-color .2s, transform .2s var(--spring);
+}
+input[type=checkbox]:hover { border-color: var(--accent); }
+input[type=checkbox]:checked { background: var(--accent); border-color: var(--accent); }
+input[type=checkbox]:checked::after {
+  content: "";
+  width: 5px;
+  height: 10px;
+  border: solid var(--accent-ink);
+  border-width: 0 2.4px 2.4px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+input[type=range] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Layout Shell */
+.shell {
+  display: flex;
+  gap: 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px max(18px, env(safe-area-inset-right, 0px)) 64px max(18px, env(safe-area-inset-left, 0px));
+}
+.topbar { display: none; }
+
+aside.rail {
+  width: 224px;
+  flex: none;
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 20px);
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.rail-brand {
+  padding: 4px 10px;
+}
+.rail-brand .logo {
+  font: 700 1.4rem/1.15 var(--serif);
+  color: var(--accent-soft);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.rail-brand .sub {
+  font-size: .78rem;
+  color: var(--mute);
+  margin-top: 2px;
+}
+
+nav#nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 24px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: var(--edge), 0 12px 32px rgba(0, 0, 0, .28);
+  -webkit-backdrop-filter: blur(36px) saturate(130%);
+  backdrop-filter: blur(36px) saturate(130%);
+}
+#pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transition: transform .42s var(--spring), width .42s var(--spring), height .3s;
+  pointer-events: none;
+  z-index: 0;
+}
+nav#nav a {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mute);
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  transition: color .25s;
+}
+nav#nav a:hover { color: var(--ink); }
+nav#nav a[aria-current=page] { color: var(--accent-ink); font-weight: 600; }
+nav#nav a svg { width: 18px; height: 18px; flex: none; }
+
+.rail-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rail-btn {
+  width: 100%;
+  justify-content: flex-start;
+  border-radius: 18px;
+  padding: 10px 12px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  font-size: .88rem;
+  font-weight: 500;
+}
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .78rem;
+  color: var(--ink-soft);
+  min-width: 0;
+}
+.dot-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mute);
+  flex: none;
+}
+.dot-status.ok { background: var(--ok); box-shadow: 0 0 8px rgba(110, 231, 183, .55); }
+.dot-status.sync { background: var(--accent); animation: pulse 1s infinite alternate; }
+.dot-status.warn { background: var(--warn); }
+.dot-status.err { background: var(--danger); }
+@keyframes pulse { to { opacity: .35; transform: scale(.8); } }
+
+.shortcuts-hint {
+  font-size: .73rem;
+  color: var(--mute);
+  padding: 0 10px;
+  line-height: 1.5;
+}
+kbd {
+  font: 600 .68rem var(--sans);
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, .09);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Cards & Utilities */
+.card {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  box-shadow: var(--edge), 0 12px 32px rgba(0, 0, 0, .26);
+  -webkit-backdrop-filter: blur(36px) saturate(130%);
+  backdrop-filter: blur(36px) saturate(130%);
+}
+.row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.row.wrap { flex-wrap: wrap; }
+.between { justify-content: space-between; }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.mute { color: var(--mute); font-size: .88rem; }
+.small { font-size: .8rem; }
+.num { font-variant-numeric: tabular-nums; }
+.done { text-decoration: line-through; color: var(--mute); }
+.divider { height: 1px; background: var(--line-soft); margin: 2px 0; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: .72rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid var(--line-soft);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.tag.accent { background: var(--accent-dim); border-color: color-mix(in srgb, var(--accent) 34%, transparent); color: var(--accent-soft); }
+.tag.high { background: rgba(255, 107, 129, .14); border-color: rgba(255, 107, 129, .32); color: #ff9faf; }
+.tag.warn { background: rgba(244, 184, 96, .13); border-color: rgba(244, 184, 96, .3); color: #fad393; }
+.tag.ok { background: rgba(110, 231, 183, .12); border-color: rgba(110, 231, 183, .28); color: #9df3cf; }
+
+/* Stats Strip */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.stat-card {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 12px 10px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  box-shadow: var(--edge);
+  transition: transform .22s var(--spring), border-color .2s;
+  cursor: pointer;
+}
+.stat-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.stat-card b {
+  font: 700 1.55rem/1.15 var(--serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.stat-card small { font-size: .76rem; color: var(--mute); }
+
+/* Today Header */
+.hero-date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.word-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .84rem;
+  color: var(--ink-soft);
+}
+.word-badge b { color: var(--accent); font-weight: 700; }
+
+/* Filter Pills / Segmented Tabs */
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, .28);
+  border: 1px solid var(--line-soft);
+}
+.seg button {
+  min-height: 30px;
+  padding: 3px 12px;
+  font-size: .82rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--mute);
+}
+.seg button:hover { color: var(--ink); background: rgba(255, 255, 255, .06); }
+.seg button[aria-pressed=true] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* Two-column sections on desktop inside Today */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* To-do & Habit rows */
+.item-list { display: flex; flex-direction: column; gap: 6px; }
+.item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .03);
+  border: 1px solid transparent;
+  transition: background .2s, border-color .2s;
+}
+.item-row:hover { background: rgba(255, 255, 255, .055); border-color: var(--line-soft); }
+.item-row input[type=checkbox] { margin-top: 1px; }
+.item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.item-title { font-size: .95rem; line-height: 1.35; overflow-wrap: anywhere; }
+.item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.item-actions { display: flex; align-items: center; gap: 4px; flex: none; }
+.prio-dot {
+  width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex: none;
+}
+.prio-dot.high { background: var(--danger); }
+.prio-dot.low { background: var(--mute); }
+
+.extra-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, .2);
+  border: 1px solid var(--line-soft);
+}
+.field { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--mute); }
+.field label { font-size: .78rem; color: var(--mute); }
+
+/* Habit 7-day inline mini dots */
+.habit-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+}
+.hdot {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, .25);
+  box-shadow: none;
+  font-size: .62rem;
+  color: var(--mute);
+}
+.hdot.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.hdot.today { outline: 1.5px solid var(--accent-soft); outline-offset: 1px; }
+.streak-badge {
+  font-size: .78rem;
+  color: var(--accent-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Mood Picker & Energy */
+.moods {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.moods button {
+  flex-direction: column;
+  gap: 6px;
+  border-radius: 16px;
+  padding: 10px 4px;
+  font-size: .78rem;
+  min-height: 66px;
+  background: rgba(0, 0, 0, .22);
+  box-shadow: none;
+}
+.moods i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--c);
+  display: block;
+}
+.moods button[aria-pressed=true] {
+  border-color: var(--c);
+  background: rgba(255, 255, 255, .09);
+  box-shadow: 0 0 0 1.5px var(--c) inset;
+  color: var(--ink);
+  font-weight: 600;
+}
+.energy-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.energy-row button {
+  min-height: 32px;
+  padding: 4px;
+  border-radius: 10px;
+  font-size: .8rem;
+  box-shadow: none;
+}
+.energy-row button[aria-pressed=true] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* Week Bar Chart */
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  text-align: center;
+  font-size: .75rem;
+  color: var(--mute);
+}
+.week button {
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 12px;
+  min-height: 0;
+}
+.week button:hover { background: rgba(255, 255, 255, .05); }
+.week button.active .wlabel { color: var(--accent-soft); font-weight: 600; }
+.week i {
+  display: block;
+  width: 100%;
+  height: 58px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, .35);
+  border: 1px solid var(--line-soft);
+  position: relative;
+  overflow: hidden;
+}
+.week i b {
+  position: absolute;
+  inset: auto 0 0 0;
+  background: var(--accent);
+  border-radius: 8px 8px 0 0;
+  transition: height .55s var(--ease);
+}
+
+/* Progress Bar & Goals */
+.big {
+  font: 700 clamp(3.4rem, 12vw, 5.4rem)/1 var(--serif);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.bar {
+  height: 11px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, .4);
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width .55s var(--ease);
+}
+.milestones {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, .2);
+  border: 1px solid var(--line-soft);
+}
+.ms-row { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
+.ms-row input[type=checkbox] { width: 20px; height: 20px; min-width: 20px; }
+
+/* Calendar */
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.cal .dow {
+  text-align: center;
+  color: var(--mute);
+  font-size: .74rem;
+  font-weight: 500;
+  padding-bottom: 4px;
+}
+.cal button {
+  position: relative;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  border-radius: 14px;
+  padding: 6px 5px;
+  min-height: 70px;
+  gap: 3px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .04);
+  box-shadow: none;
+  text-align: left;
+  white-space: normal;
+}
+.cal button:hover { border-color: var(--accent); background: rgba(255, 255, 255, .08); }
+.cal button.now { border-color: var(--accent); border-width: 2px; background: var(--accent-dim); }
+.cal .day-top { display: flex; align-items: center; justify-content: space-between; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.cal .mdot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); flex: none; }
+.chip {
+  display: block;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 5px;
+  font-size: .66rem;
+  font-weight: 600;
+  padding: 1px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chip.task {
+  background: rgba(255, 255, 255, .11);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+.chip.done { opacity: .45; text-decoration: line-through; }
+
+/* Year Grid & Heatmap */
+.months {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 12px;
+}
+.months .card { padding: 12px 14px; gap: 8px; }
+.dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.dots button {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  min-height: 0;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+}
+.dots button:hover { background: rgba(255, 255, 255, .08); }
+.dots button.now { outline: 1.5px solid var(--accent-soft); }
+.dots i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c, transparent);
+  border: 1px solid var(--c, rgba(255, 255, 255, .2));
+  display: block;
+}
+.dots.heat i { border-radius: 3.5px; width: 13px; height: 13px; border-color: rgba(255, 255, 255, .08); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .82rem; color: var(--ink-soft); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); display: block; }
+
+/* Journal Log */
+.jlog-card {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Insights Bars */
+.insight-row { display: flex; flex-direction: column; gap: 5px; }
+.corr-bar {
+  display: grid;
+  grid-template-columns: 110px 1fr 48px;
+  align-items: center;
+  gap: 8px;
+  font-size: .82rem;
+}
+
+/* Focus Timer */
+.timer-face {
+  font: 700 clamp(2.35rem, 8vw, 3rem)/1 var(--serif);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.timer-ring {
+  width: 224px;
+  height: 224px;
+  margin: 6px auto;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.timer-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.timer-ring circle.track { fill: none; stroke: rgba(255, 255, 255, .1); stroke-width: 8; }
+.timer-ring circle.prog { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset .6s linear; }
+
+/* Dialogs & Bottom Sheets */
+dialog {
+  width: min(500px, calc(100vw - 24px));
+  max-height: 88vh;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--glass-modal);
+  color: var(--ink);
+  padding: 20px;
+  box-shadow: var(--edge), 0 24px 64px rgba(0, 0, 0, .55);
+  -webkit-backdrop-filter: blur(42px) saturate(140%);
+  backdrop-filter: blur(42px) saturate(140%);
+}
+dialog.wide { width: min(600px, calc(100vw - 24px)); }
+dialog::backdrop { background: rgba(0, 0, 0, .65); backdrop-filter: blur(4px); }
+dialog > .sheet-inner { display: flex; flex-direction: column; gap: 14px; }
+dialog[open] { animation: sheetIn .34s var(--ease); }
+dialog.closing { animation: sheetOut .2s ease-in forwards; }
+@keyframes sheetIn { from { opacity: 0; transform: translateY(36px) scale(.97); } }
+@keyframes sheetOut { to { opacity: 0; transform: translateY(28px) scale(.97); } }
+
+/* Swatches */
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.swatch {
+  width: 34px; height: 34px; min-width: 34px; min-height: 34px;
+  padding: 0; border-radius: 50%; border: 2px solid transparent; box-shadow: none;
+}
+.swatch[aria-pressed=true] { border-color: #fff; transform: scale(1.1); }
+
+/* Toast */
+#toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+  background: rgba(30, 18, 25, .94);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  padding: 7px 8px 7px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  white-space: nowrap;
+  z-index: 40;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .5);
+  animation: toastIn .32s var(--spring);
+}
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 20px); } }
+
+/* Code / Step Box */
+.info-box {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, .3);
+  border: 1px solid var(--line-soft);
+  font-size: .82rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.info-box ol { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; }
+.info-box a { color: var(--accent-soft); }
+
+/* Animations */
+.pop { animation: pop .36s var(--spring); }
+@keyframes pop { 40% { transform: scale(1.2); } }
+.enter > * { animation: rise .42s var(--ease) backwards; }
+.enter > :nth-child(2) { animation-delay: .04s; }
+.enter > :nth-child(3) { animation-delay: .08s; }
+.enter > :nth-child(4) { animation-delay: .12s; }
+.enter > :nth-child(n+5) { animation-delay: .16s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+
+/* Responsive Mobile */
+@media (max-width: 820px) {
+  .shell {
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px max(12px, env(safe-area-inset-right, 0px)) 118px max(12px, env(safe-area-inset-left, 0px));
+  }
+  aside.rail { display: contents; }
+  .rail-brand, .rail-panel, .shortcuts-hint { display: none; }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 2px;
+  }
+  .topbar .logo {
+    font: 700 1.25rem var(--serif);
+    color: var(--accent-soft);
+  }
+  nav#nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+    z-index: 25;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 6px;
+    border-radius: 30px;
+    background: rgba(24, 16, 22, .78);
+  }
+  nav#nav a {
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 4px;
+    font-size: .72rem;
+    text-align: center;
+  }
+  nav#nav a svg { width: 19px; height: 19px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-2 { grid-template-columns: 1fr; }
+  .extra-fields { grid-template-columns: 1fr; }
+  .cal { gap: 3px; }
+  .cal button { min-height: 52px; padding: 4px 3px; border-radius: 10px; }
+  .chip { height: 5px; padding: 0; font-size: 0; border-radius: 3px; }
+  dialog, dialog.wide {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 28px 28px 0 0;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+  @keyframes sheetIn { from { transform: translateY(100%); } }
+  @keyframes sheetOut { to { transform: translateY(100%); } }
+  #toast { bottom: calc(env(safe-area-inset-bottom, 0px) + 88px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, dialog::backdrop { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <!-- Mobile Top Bar -->
+  <div class="topbar">
+    <span class="logo" id="mBrand">Rebuild 2027</span>
+    <div class="row" style="gap:6px">
+      <button class="sm" data-a="openTimer" aria-label="Focus Timer" id="mTimerBtn">
+        <span id="mTimerLbl">Focus</span>
+      </button>
+      <button class="sm" data-a="openSettings" aria-label="Sync and Settings">
+        <span class="sync-pill"><i class="dot-status" id="mSyncDot"></i><span id="mSyncLbl">Local</span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Desktop Side Rail + Floating Mobile Nav -->
+  <aside class="rail">
+    <div class="rail-brand">
+      <div class="logo" id="brand">Rebuild 2027</div>
+      <div class="sub" id="brandSub">Personal life planner</div>
+    </div>
+
+    <nav id="nav" aria-label="Pages">
+      <i id="pill" aria-hidden="true"></i>
+      <a href="#today">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span>Today</span>
+      </a>
+      <a href="#goals">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        <span>Goals</span>
+      </a>
+      <a href="#calendar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Calendar</span>
+      </a>
+      <a href="#year">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg>
+        <span>Year</span>
+      </a>
+    </nav>
+
+    <div class="rail-panel">
+      <button class="rail-btn" data-a="openTimer" id="timerBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6M22 6l-3-3M9 2h6"/></svg>
+        <span id="timerRailLbl">Focus Timer</span>
+      </button>
+      <button class="rail-btn between" data-a="openSettings">
+        <span class="sync-pill"><i class="dot-status" id="syncDot"></i><span id="syncLbl">Local only</span></span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+
+    <p class="shortcuts-hint">Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> views · <kbd>F</kbd> focus · <kbd>S</kbd> sync</p>
+  </aside>
+
+  <main id="main"><p class="mute">Loading your planner…</p></main>
+</div>
+
+<!-- Unified Day / Edit Sheet -->
+<dialog id="sheet" aria-label="Details">
+  <div class="sheet-inner" id="sheetBody"></div>
+</dialog>
+
+<!-- Sync & Settings Modal -->
+<dialog id="settingsModal" class="wide" aria-label="Sync and Settings">
+  <div class="sheet-inner" id="settingsBody"></div>
+</dialog>
+
+<!-- Focus Timer Modal -->
+<dialog id="timerModal" aria-label="Focus Timer">
+  <div class="sheet-inner" id="timerBody"></div>
+</dialog>
+
+<!-- Toast with optional Undo -->
+<div id="toast" hidden role="status">
+  <span id="toastMsg">Done</span>
+  <button class="sm" id="undo" hidden>Undo</button>
+</div>
+
+<script>
+/* =====================================================================
+   Rebuild 2027 — Upgraded Personal Life Planner & Multi-Device Sync
+   Zero external dependencies. 100% backwards-compatible with localStorage
+   key "rebuild2027".
+   ===================================================================== */
+
+const LS_KEY = "rebuild2027";
+const SYNC_CFG_KEY = "rebuild2027_sync_cfg";
+
+const MOODS = [
+  ["Great", "--m0", 5],
+  ["Good", "--m1", 4],
+  ["Okay", "--m2", 3],
+  ["Low", "--m3", 2],
+  ["Rough", "--m4", 1]
+];
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const SHORT_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const PROMPTS = [
+  "What was the single best part of today?",
+  "What moved you closest to one of your 2027 goals?",
+  "What drained your energy today, and how can you reduce it tomorrow?",
+  "Write one thing you're proud of yourself for doing today.",
+  "If tomorrow could only have one win, what should it be?",
+  "What did you learn or improve at today?",
+  "Who or what are you grateful for right now?",
+  "What small distraction got in the way today?"
+];
+const ACCENTS = [
+  ["pink", "#f26aa5", "Soft Pink"],
+  ["rose", "#fb7185", "Rose"],
+  ["coral", "#ff8c69", "Coral"],
+  ["sky", "#67b7ff", "Ice Blue"],
+  ["mint", "#5eead4", "Mint"]
+];
+
+const nowTs = () => Date.now();
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const pad = n => String(n).padStart(2, "0");
+const keyOf = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const fromKey = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+const shiftKey = (k, n) => { const d = fromKey(k); d.setDate(d.getDate() + n); return keyOf(d); };
+const diffDays = (a, b) => Math.round((fromKey(a) - fromKey(b)) / 86400000);
+const niceDate = k => fromKey(k).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const shortDate = k => fromKey(k).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const timeAgo = ts => {
+  if (!ts) return "never";
+  const s = Math.floor((Date.now() - ts) / 1000);
+  if (s < 10) return "just now";
+  if (s < 60) return s + "s ago";
+  const m = Math.floor(s / 60);
+  if (m < 60) return m + "m ago";
+  const h = Math.floor(m / 60);
+  if (h < 24) return h + "h ago";
+  return Math.floor(h / 24) + "d ago";
+};
+
+function defaultMeta() {
+  return {
+    name: "Arun",
+    word: "Rebuild",
+    accent: "pink",
+    weekStart: 1,
+    dailyQuote: "",
+    updatedAt: 0,
+    goals: [
+      { id: "g1", title: "Get a full scholarship", p: 0, category: "Academic", targetDate: "2027-09-01", why: "", autoProgress: true, milestones: [], updatedAt: 0 },
+      { id: "g2", title: "Be in my best shape", p: 0, category: "Health", targetDate: "2027-12-31", why: "", autoProgress: true, milestones: [], updatedAt: 0 },
+      { id: "g3", title: "Start earning", p: 0, category: "Career", targetDate: "2027-06-30", why: "", autoProgress: true, milestones: [], updatedAt: 0 }
+    ],
+    habits: [
+      { id: "h0", name: "Gym", target: 5, category: "Health", archived: false, updatedAt: 0 },
+      { id: "h1", name: "Study", target: 6, category: "Academic", archived: false, updatedAt: 0 },
+      { id: "h2", name: "Skill development", target: 5, category: "Career", archived: false, updatedAt: 0 },
+      { id: "h3", name: "Water", target: 7, category: "Health", archived: false, updatedAt: 0 },
+      { id: "h4", name: "Diet", target: 6, category: "Health", archived: false, updatedAt: 0 }
+    ],
+    deletedGoals: {},
+    deletedHabits: {}
+  };
+}
+
+function defaultSyncCfg() {
+  return {
+    mode: "local", // "local" | "gist" | "firebase"
+    gistToken: "",
+    gistId: "",
+    gistFile: "rebuild2027.json",
+    fbConfig: "",
+    fbKey: "",
+    lastSync: 0
+  };
+}
+
+/* ---------- State ---------- */
+let docs = { version: 2, meta: defaultMeta(), todos: { items: [], deleted: {} } };
+let syncCfg = defaultSyncCfg();
+let syncState = "local"; // "local" | "ok" | "sync" | "warn" | "err"
+let syncMsg = "Local only";
+let syncTimer = null;
+let syncBusy = false;
+let fbPollTimer = null;
+
+let today = keyOf(new Date());
+let viewDay = today;
+let page = "today";
+let calMonth = null;
+let yearView = 2027;
+let yearTab = "moods"; // "moods" | "habits" | "journal" | "insights"
+let habitFilter = "all";
+let journalQuery = "";
+let journalMoodFilter = "all";
+let todoFilter = "all"; // "all" | "active" | "high" | "done"
+let showTodoExtra = false;
+let promptIdx = 0;
+let editingKey = null;
+let sheet = null; // { kind: "day"|"habit"|"goal", k?, id?, tab? }
+let settingsTab = "sync"; // "sync" | "backup" | "prefs"
+let shownPage = null;
+let enterTimer = null;
+
+/* Focus Timer State */
+const timer = {
+  presetMin: 25,
+  breakMin: 5,
+  mode: "focus", // "focus" | "break"
+  remaining: 25 * 60,
+  running: false,
+  interval: null,
+  startedAt: 0,
+  linkedGoalId: "",
+  label: ""
+};
+
+/* ---------- Load, Normalize & Save ---------- */
+function normalizeDocs(raw) {
+  const out = raw && typeof raw === "object" ? JSON.parse(JSON.stringify(raw)) : {};
+  out.version = 2;
+  const baseM = defaultMeta();
+  const m = out.meta && typeof out.meta === "object" ? out.meta : {};
+  out.meta = {
+    ...baseM,
+    ...m,
+    goals: Array.isArray(m.goals) ? m.goals.map(g => ({
+      category: "", targetDate: "", why: "", autoProgress: true, milestones: [], updatedAt: 0, ...g
+    })) : baseM.goals,
+    habits: Array.isArray(m.habits) ? m.habits.map(h => ({
+      target: 7, category: "", archived: false, updatedAt: 0, ...h
+    })) : baseM.habits,
+    deletedGoals: m.deletedGoals && typeof m.deletedGoals === "object" ? m.deletedGoals : {},
+    deletedHabits: m.deletedHabits && typeof m.deletedHabits === "object" ? m.deletedHabits : {}
+  };
+  if (!out.todos || !Array.isArray(out.todos.items)) {
+    out.todos = { items: [], deleted: {} };
+  } else {
+    out.todos.items = out.todos.items.map(t => ({
+      priority: "normal", due: "", goalId: "", note: "", createdAt: 0, updatedAt: 0, ...t
+    }));
+    out.todos.deleted = out.todos.deleted && typeof out.todos.deleted === "object" ? out.todos.deleted : {};
+  }
+  return out;
+}
+
+function loadLocal() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) docs = normalizeDocs(JSON.parse(raw));
+  } catch (e) { /* ignore corrupt */ }
+  try {
+    const rawCfg = localStorage.getItem(SYNC_CFG_KEY);
+    if (rawCfg) syncCfg = { ...defaultSyncCfg(), ...JSON.parse(rawCfg) };
+  } catch (e) { /* ignore */ }
+  applyAccent();
+}
+
+function saveLocal(markSync = true) {
+  docs.updatedAt = nowTs();
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(docs));
+  } catch (e) {
+    setSyncStatus("err", "Storage full");
+    return;
+  }
+  if (markSync && syncCfg.mode !== "local") {
+    scheduleSync(2200);
+  }
+}
+
+function saveSyncCfg() {
+  try {
+    localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncCfg));
+  } catch (e) { /* ignore */ }
+}
+
+function applyAccent() {
+  document.documentElement.setAttribute("data-accent", meta().accent || "pink");
+}
+
+function setSyncStatus(state, msg) {
+  syncState = state;
+  syncMsg = msg;
+  const dot = $("#syncDot"), lbl = $("#syncLbl");
+  const mDot = $("#mSyncDot"), mLbl = $("#mSyncLbl");
+  if (dot) dot.className = "dot-status " + (state === "local" ? "" : state);
+  if (lbl) lbl.textContent = msg;
+  if (mDot) mDot.className = "dot-status " + (state === "local" ? "" : state);
+  if (mLbl) mLbl.textContent = state === "ok" ? "Synced" : state === "sync" ? "Syncing" : state === "warn" ? "Offline" : state === "err" ? "Error" : "Local";
+}
+
+/* ---------- Data Access Helpers ---------- */
+const meta = () => docs.meta;
+const activeHabits = () => meta().habits.filter(h => !h.archived);
+const dayData = k => docs["d-" + k.slice(0, 7)]?.days?.[k] || {};
+const plansOf = k => docs["p-" + k.slice(0, 7)]?.days?.[k] || [];
+const todos = () => docs.todos.items;
+
+function editMeta(fn, skipSync) {
+  fn(docs.meta);
+  docs.meta.updatedAt = nowTs();
+  applyAccent();
+  saveLocal(!skipSync);
+}
+function editDay(k, fn, delaySync = false) {
+  const docId = "d-" + k.slice(0, 7);
+  if (!docs[docId]) docs[docId] = { days: {} };
+  if (!docs[docId].days[k]) docs[docId].days[k] = {};
+  fn(docs[docId].days[k]);
+  docs[docId].days[k].updatedAt = nowTs();
+  docs.updatedAt = nowTs();
+  try { localStorage.setItem(LS_KEY, JSON.stringify(docs)); } catch (e) {}
+  if (syncCfg.mode !== "local") scheduleSync(delaySync ? 3500 : 2000);
+}
+function editPlans(k, fn) {
+  const docId = "p-" + k.slice(0, 7);
+  if (!docs[docId]) docs[docId] = { days: {}, deleted: {} };
+  if (!docs[docId].deleted) docs[docId].deleted = {};
+  if (!docs[docId].days[k]) docs[docId].days[k] = [];
+  fn(docs[docId].days[k], docs[docId].deleted);
+  if (!docs[docId].days[k].length) delete docs[docId].days[k];
+  saveLocal(true);
+}
+function editTodos(fn) {
+  fn(docs.todos.items, docs.todos.deleted);
+  saveLocal(true);
+}
+
+function syncGoalProgress(g) {
+  if (g.autoProgress && g.milestones && g.milestones.length) {
+    const done = g.milestones.filter(m => m.done).length;
+    g.p = Math.round((done / g.milestones.length) * 100);
+  }
+}
+
+/* ---------- Smart Multi-Device Merge Engine ---------- */
+function mergeById(localArr, remoteArr, deletedMap = {}) {
+  const map = new Map();
+  const add = item => {
+    if (!item || !item.id) return;
+    const delTs = deletedMap[item.id] || 0;
+    const itemTs = item.updatedAt || 0;
+    if (delTs > itemTs) return;
+    const prev = map.get(item.id);
+    if (!prev || itemTs >= (prev.updatedAt || 0)) {
+      map.set(item.id, JSON.parse(JSON.stringify(item)));
+    }
+  };
+  (localArr || []).forEach(add);
+  (remoteArr || []).forEach(add);
+  return [...map.values()];
+}
+
+function mergeDocs(localRaw, remoteRaw) {
+  const L = normalizeDocs(localRaw);
+  const R = normalizeDocs(remoteRaw);
+  const out = { version: 2, updatedAt: Math.max(L.updatedAt || 0, R.updatedAt || 0) };
+
+  // Merge Meta
+  const lM = L.meta, rM = R.meta;
+  const newerM = (rM.updatedAt || 0) > (lM.updatedAt || 0) ? rM : lM;
+  const delGoals = { ...(lM.deletedGoals || {}), ...(rM.deletedGoals || {}) };
+  Object.keys(rM.deletedGoals || {}).forEach(k => { delGoals[k] = Math.max(delGoals[k] || 0, rM.deletedGoals[k]); });
+  const delHabits = { ...(lM.deletedHabits || {}), ...(rM.deletedHabits || {}) };
+  Object.keys(rM.deletedHabits || {}).forEach(k => { delHabits[k] = Math.max(delHabits[k] || 0, rM.deletedHabits[k]); });
+
+  out.meta = {
+    name: newerM.name,
+    word: newerM.word,
+    accent: newerM.accent,
+    weekStart: newerM.weekStart,
+    dailyQuote: newerM.dailyQuote,
+    updatedAt: Math.max(lM.updatedAt || 0, rM.updatedAt || 0),
+    goals: mergeById(lM.goals, rM.goals, delGoals),
+    habits: mergeById(lM.habits, rM.habits, delHabits),
+    deletedGoals: delGoals,
+    deletedHabits: delHabits
+  };
+
+  // Merge Todos
+  const delTodos = { ...(L.todos.deleted || {}) };
+  Object.entries(R.todos.deleted || {}).forEach(([k, v]) => { delTodos[k] = Math.max(delTodos[k] || 0, v); });
+  out.todos = {
+    items: mergeById(L.todos.items, R.todos.items, delTodos),
+    deleted: delTodos
+  };
+
+  // Merge monthly day docs & plan docs
+  const allKeys = new Set([...Object.keys(L), ...Object.keys(R)]);
+  allKeys.forEach(docId => {
+    if (docId.startsWith("d-")) {
+      const ld = L[docId]?.days || {};
+      const rd = R[docId]?.days || {};
+      const days = {};
+      const dk = new Set([...Object.keys(ld), ...Object.keys(rd)]);
+      dk.forEach(k => {
+        const a = ld[k], b = rd[k];
+        if (!a) { days[k] = JSON.parse(JSON.stringify(b)); return; }
+        if (!b) { days[k] = JSON.parse(JSON.stringify(a)); return; }
+        const newer = (b.updatedAt || 0) > (a.updatedAt || 0) ? b : a;
+        const older = newer === b ? a : b;
+        // Merge habits cleanly (union if updated within close window, else newer wins per habit state)
+        const h = { ...(older.h || {}), ...(newer.h || {}) };
+        Object.keys(h).forEach(hid => { if (!h[hid]) delete h[hid]; });
+        days[k] = {
+          ...older,
+          ...newer,
+          h,
+          focusMin: Math.max(a.focusMin || 0, b.focusMin || 0),
+          updatedAt: Math.max(a.updatedAt || 0, b.updatedAt || 0)
+        };
+      });
+      if (Object.keys(days).length) out[docId] = { days };
+    } else if (docId.startsWith("p-")) {
+      const ld = L[docId]?.days || {};
+      const rd = R[docId]?.days || {};
+      const del = { ...(L[docId]?.deleted || {}) };
+      Object.entries(R[docId]?.deleted || {}).forEach(([k, v]) => { del[k] = Math.max(del[k] || 0, v); });
+      const days = {};
+      const dk = new Set([...Object.keys(ld), ...Object.keys(rd)]);
+      dk.forEach(k => {
+        const localDelForDay = {};
+        Object.entries(del).forEach(([dkId, ts]) => {
+          if (dkId.startsWith(k + ":")) localDelForDay[dkId.slice(k.length + 1)] = ts;
+        });
+        const merged = mergeById(ld[k] || [], rd[k] || [], localDelForDay);
+        if (merged.length) days[k] = merged;
+      });
+      if (Object.keys(days).length || Object.keys(del).length) out[docId] = { days, deleted: del };
+    }
+  });
+  return out;
+}
+
+/* ---------- Cloud Sync Providers (GitHub Gist + Firebase Firestore REST) ---------- */
+function scheduleSync(delay = 2200) {
+  clearTimeout(syncTimer);
+  if (syncCfg.mode === "local") return;
+  if (!navigator.onLine) {
+    setSyncStatus("warn", "Offline · queued");
+    return;
+  }
+  setSyncStatus("sync", "Syncing…");
+  syncTimer = setTimeout(() => runSync(false), delay);
+}
+
+async function runSync(manual = false) {
+  if (syncCfg.mode === "local") {
+    setSyncStatus("local", "Local only");
+    return;
+  }
+  if (!navigator.onLine) {
+    setSyncStatus("warn", "Offline · queued");
+    if (manual) showToast("You're offline. Changes are saved on this device.");
+    return;
+  }
+  if (syncBusy) return;
+  syncBusy = true;
+  setSyncStatus("sync", "Syncing…");
+  try {
+    if (syncCfg.mode === "gist") await syncGist();
+    else if (syncCfg.mode === "firebase") await syncFirebase();
+    syncCfg.lastSync = nowTs();
+    saveSyncCfg();
+    setSyncStatus("ok", "Synced · " + timeAgo(syncCfg.lastSync));
+    if (manual) showToast("Synced across devices");
+    refresh();
+  } catch (err) {
+    console.error("Sync error:", err);
+    setSyncStatus("err", "Sync failed");
+    if (manual) showToast("Sync error: " + (err.message || "Check settings"));
+  } finally {
+    syncBusy = false;
+  }
+}
+
+async function syncGist() {
+  const token = (syncCfg.gistToken || "").trim();
+  const filename = (syncCfg.gistFile || "rebuild2027.json").trim() || "rebuild2027.json";
+  if (!token) throw new Error("Add a GitHub token with gist scope");
+  const headers = {
+    "Authorization": "Bearer " + token,
+    "Accept": "application/vnd.github+json",
+    "Content-Type": "application/json"
+  };
+
+  let gistId = (syncCfg.gistId || "").trim();
+  if (!gistId) {
+    // Create a brand new private Gist automatically
+    const res = await fetch("https://api.github.com/gists", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        description: "Rebuild 2027 Planner Sync Data (Private)",
+        public: false,
+        files: { [filename]: { content: JSON.stringify(docs) } }
+      })
+    });
+    if (!res.ok) {
+      const txt = await res.text().catch(() => "");
+      throw new Error("GitHub " + res.status + (txt ? ": " + txt.slice(0, 80) : ""));
+    }
+    const created = await res.json();
+    syncCfg.gistId = created.id;
+    saveSyncCfg();
+    return;
+  }
+
+  // Pull existing Gist
+  const getRes = await fetch("https://api.github.com/gists/" + encodeURIComponent(gistId), { headers, cache: "no-store" });
+  if (!getRes.ok) {
+    throw new Error("GitHub pull failed (" + getRes.status + "). Check token & Gist ID.");
+  }
+  const gist = await getRes.json();
+  const fileObj = gist.files?.[filename] || Object.values(gist.files || {})[0];
+  let remoteDocs = null;
+  if (fileObj) {
+    let rawContent = fileObj.content;
+    if (fileObj.truncated && fileObj.raw_url) {
+      rawContent = await (await fetch(fileObj.raw_url, { headers })).text();
+    }
+    if (rawContent) {
+      try { remoteDocs = JSON.parse(rawContent); } catch (e) { /* treat empty/bad as overwrite */ }
+    }
+  }
+
+  // Merge local + remote
+  const merged = remoteDocs ? mergeDocs(docs, remoteDocs) : docs;
+  const changedRemote = JSON.stringify(merged) !== JSON.stringify(remoteDocs);
+  docs = merged;
+  try { localStorage.setItem(LS_KEY, JSON.stringify(docs)); } catch (e) {}
+  applyAccent();
+
+  if (changedRemote) {
+    const patchRes = await fetch("https://api.github.com/gists/" + encodeURIComponent(gistId), {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({
+        files: { [filename]: { content: JSON.stringify(docs) } }
+      })
+    });
+    if (!patchRes.ok) throw new Error("GitHub push failed (" + patchRes.status + ")");
+  }
+}
+
+function parseFbConfig(str) {
+  let s = (str || "").trim();
+  if (!s) throw new Error("Paste your Firebase web config JSON");
+  // Allow pasting JS object snippet cleanly
+  const m = s.match(/\{[\s\S]*\}/);
+  if (!m) throw new Error("Invalid Firebase config");
+  let json = m[0].replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":').replace(/'/g, '"').replace(/,\s*}/g, '}');
+  const obj = JSON.parse(json);
+  if (!obj.projectId || !obj.apiKey) throw new Error("Firebase config needs projectId and apiKey");
+  return obj;
+}
+
+async function syncFirebase() {
+  const cfg = parseFbConfig(syncCfg.fbConfig);
+  const key = (syncCfg.fbKey || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+  if (key.length < 6) throw new Error("Sync key must be at least 6 characters");
+  const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.projectId)}/databases/(default)/documents/rebuild2027/${encodeURIComponent(key)}?key=${encodeURIComponent(cfg.apiKey)}`;
+
+  let remoteDocs = null;
+  const getRes = await fetch(url, { cache: "no-store" });
+  if (getRes.ok) {
+    const data = await getRes.json();
+    const payload = data.fields?.payload?.stringValue;
+    if (payload) {
+      try { remoteDocs = JSON.parse(payload); } catch (e) {}
+    }
+  } else if (getRes.status !== 404) {
+    throw new Error("Firestore pull failed (" + getRes.status + "). Check Firestore rules.");
+  }
+
+  const merged = remoteDocs ? mergeDocs(docs, remoteDocs) : docs;
+  const changedRemote = JSON.stringify(merged) !== JSON.stringify(remoteDocs);
+  docs = merged;
+  try { localStorage.setItem(LS_KEY, JSON.stringify(docs)); } catch (e) {}
+  applyAccent();
+
+  if (changedRemote || getRes.status === 404) {
+    const patchRes = await fetch(url, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fields: {
+          payload: { stringValue: JSON.stringify(docs) },
+          updatedAt: { integerValue: String(nowTs()) }
+        }
+      })
+    });
+    if (!patchRes.ok) throw new Error("Firestore push failed (" + patchRes.status + ")");
+  }
+}
+
+function startFbPolling() {
+  clearInterval(fbPollTimer);
+  if (syncCfg.mode === "firebase") {
+    fbPollTimer = setInterval(() => {
+      if (!document.hidden && !syncBusy && navigator.onLine) runSync(false);
+    }, 30000);
+  }
+}
+
+/* ---------- Toast / Undo ---------- */
+let toastTimer = null, undoAction = null;
+function showToast(msg, undoFn = null) {
+  const t = $("#toast"), m = $("#toastMsg"), u = $("#undo");
+  m.textContent = msg;
+  undoAction = undoFn;
+  u.hidden = !undoFn;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; undoAction = null; }, undoFn ? 6000 : 3200);
+}
+$("#undo").addEventListener("click", () => {
+  if (undoAction) { undoAction(); undoAction = null; }
+  $("#toast").hidden = true;
+  refresh();
+});
+
+/* ---------- Analytics Helpers ---------- */
+const habitsDoneCount = k => activeHabits().filter(h => dayData(k).h?.[h.id]).length;
+const avgGoalPct = () => {
+  const g = meta().goals;
+  return g.length ? Math.round(g.reduce((s, x) => s + (x.p || 0), 0) / g.length) : 0;
+};
+function habitStreak(id, refDay = today) {
+  let k = dayData(refDay).h?.[id] ? refDay : shiftKey(refDay, -1);
+  let n = 0;
+  for (let i = 0; i < 400; i++) {
+    if (dayData(k).h?.[id]) { n++; k = shiftKey(k, -1); } else break;
+  }
+  return n;
+}
+function bestStreak(id) {
+  const allDates = [];
+  Object.keys(docs).forEach(docId => {
+    if (!docId.startsWith("d-")) return;
+    Object.entries(docs[docId].days || {}).forEach(([k, v]) => {
+      if (v.h?.[id]) allDates.push(k);
+    });
+  });
+  if (!allDates.length) return 0;
+  allDates.sort();
+  let best = 1, cur = 1;
+  for (let i = 1; i < allDates.length; i++) {
+    if (diffDays(allDates[i], allDates[i - 1]) === 1) {
+      cur++; if (cur > best) best = cur;
+    } else if (allDates[i] !== allDates[i - 1]) {
+      cur = 1;
+    }
+  }
+  return best;
+}
+function weekDoneForHabit(id, refDay = today) {
+  const ws = meta().weekStart ?? 1;
+  const d = fromKey(refDay);
+  const dow = d.getDay();
+  const back = (dow - ws + 7) % 7;
+  let count = 0;
+  for (let i = 0; i < 7; i++) {
+    if (dayData(shiftKey(refDay, i - back)).h?.[id]) count++;
+  }
+  return count;
+}
+function daysLeftIn2027() {
+  const start = new Date(2027, 0, 1);
+  const target = new Date(2027, 11, 31);
+  const cur = fromKey(today);
+  if (cur < start) {
+    const until = Math.ceil((start - cur) / 86400000);
+    return `2027 starts in ${until} day${until === 1 ? "" : "s"}`;
+  }
+  const diff = Math.ceil((target - cur) / 86400000);
+  if (diff < 0) return "2027 complete";
+  return `${diff} day${diff === 1 ? "" : "s"} left in 2027`;
+}
+function totalFocusMin() {
+  let sum = 0;
+  Object.keys(docs).forEach(docId => {
+    if (!docId.startsWith("d-")) return;
+    Object.values(docs[docId].days || {}).forEach(d => { sum += d.focusMin || 0; });
+  });
+  return sum;
+}
+function totalFocusForGoalDays(daysBack = 30) {
+  let sum = 0;
+  for (let i = 0; i < daysBack; i++) sum += dayData(shiftKey(today, -i)).focusMin || 0;
+  return sum;
+}
+function dueLabel(due) {
+  if (!due) return null;
+  const d = diffDays(due, today);
+  if (d < 0) return { text: Math.abs(d) + "d overdue", cls: "high" };
+  if (d === 0) return { text: "Today", cls: "accent" };
+  if (d === 1) return { text: "Tomorrow", cls: "warn" };
+  if (d <= 7) return { text: "In " + d + "d", cls: "" };
+  return { text: shortDate(due), cls: "" };
+}
+
+/* ---------- Views ---------- */
+function renderMoodPicker(k) {
+  const cur = dayData(k).mood;
+  return `<div class="moods">${MOODS.map(([n, c], i) => `
+    <button type="button" style="--c:var(${c})" data-a="mood" data-k="${k}" data-i="${i}" aria-pressed="${cur === i}">
+      <i></i><span>${n}</span>
+    </button>`).join("")}</div>`;
+}
+
+function renderEnergyPicker(k) {
+  const cur = dayData(k).energy;
+  return `<div class="col" style="gap:5px">
+    <div class="row between"><span class="small mute">Energy level</span><span class="small mute">${cur ? cur + " / 5" : "Not set"}</span></div>
+    <div class="energy-row">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-a="energy" data-k="${k}" data-v="${n}" aria-pressed="${cur === n}">${n}</button>`).join("")}</div>
+  </div>`;
+}
+
+function renderJournalBox(k, inSheet = false) {
+  const d = dayData(k);
+  const text = d.journal || "";
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  return `
+    <div class="col" style="gap:6px">
+      <div class="row between wrap">
+        <span class="small mute">Daily highlight / win</span>
+      </div>
+      <input type="text" data-input="highlight" data-k="${k}" maxlength="200" placeholder="One good thing about today…" value="${esc(d.highlight || "")}">
+    </div>
+    <div class="col" style="gap:6px">
+      <div class="row between wrap">
+        <span class="small mute">Journal</span>
+        <button type="button" class="ghost sm" data-a="prompt" data-k="${k}">Need a prompt?</button>
+      </div>
+      <textarea id="${inSheet ? "sJournal" : "journal"}" data-input="journal" data-k="${k}" maxlength="10000" aria-label="Journal" placeholder="${esc(PROMPTS[promptIdx % PROMPTS.length])}">${esc(text)}</textarea>
+      <div class="row between wrap">
+        <span class="small mute num">${words} word${words === 1 ? "" : "s"} · saves automatically</span>
+        ${text ? `<button type="button" class="ghost sm" data-a="clearJournal" data-k="${k}">Clear entry</button>` : ""}
+      </div>
+    </div>`;
+}
+
+function renderWeekBar() {
+  const total = activeHabits().length || 1;
+  const days = [-6, -5, -4, -3, -2, -1, 0].map(n => shiftKey(today, n));
+  return `<section class="card">
+    <div class="row between">
+      <h2>Last 7 days</h2>
+      <span class="small mute">Tap any day to view or edit</span>
+    </div>
+    <div class="week">${days.map(k => {
+      const c = habitsDoneCount(k);
+      const pct = Math.round((c / total) * 100);
+      const dow = fromKey(k).toLocaleDateString("en-GB", { weekday: "short" });
+      return `<button type="button" class="${k === viewDay ? "active" : ""}" data-a="setViewDay" data-k="${k}" aria-label="${niceDate(k)}, ${c} of ${total} habits">
+        <i><b style="height:${pct}%"></b></i>
+        <span class="wlabel">${dow}</span>
+        <span class="small num" style="font-size:.68rem;color:var(--mute)">${c}/${total}</span>
+      </button>`;
+    }).join("")}</div>
+  </section>`;
+}
+
+const views = {
+  today() {
+    const m = meta();
+    const h = new Date().getHours();
+    const hi = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+    const isToday = viewDay === today;
+    const isFuture = viewDay > today;
+    const habits = activeHabits();
+    const goalMap = new Map(m.goals.map(g => [g.id, g]));
+
+    // Filter & sort todos
+    const allTodos = todos();
+    const overdueCount = allTodos.filter(t => !t.done && t.due && t.due < today).length;
+    const visibleTodos = allTodos.filter(t => {
+      if (todoFilter === "active") return !t.done;
+      if (todoFilter === "done") return t.done;
+      if (todoFilter === "high") return !t.done && t.priority === "high";
+      return true;
+    }).sort((a, b) => {
+      if (a.done !== b.done) return a.done ? 1 : -1;
+      const pOrd = { high: 0, normal: 1, low: 2 };
+      const pa = pOrd[a.priority] ?? 1, pb = pOrd[b.priority] ?? 1;
+      if (pa !== pb) return pa - pb;
+      if (a.due && b.due) return a.due.localeCompare(b.due);
+      if (a.due) return -1;
+      if (b.due) return 1;
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+
+    const activeLeft = allTodos.filter(t => !t.done).length;
+    const focusToday = dayData(viewDay).focusMin || 0;
+    const plansToday = plansOf(viewDay);
+
+    return `
+    <header class="card">
+      <div class="row between wrap">
+        <div class="col" style="gap:4px">
+          <h1>${isToday ? `${hi}${m.name ? ", " + esc(m.name) : ""}` : shortDate(viewDay)}</h1>
+          <p class="mute">${niceDate(viewDay)}${isToday ? "" : " · Reviewing past day"}</p>
+        </div>
+        <div class="hero-date">
+          <button type="button" class="icon sm" data-a="setViewDay" data-k="${shiftKey(viewDay, -1)}" aria-label="Previous day">‹</button>
+          ${isToday ? "" : `<button type="button" class="sm primary" data-a="setViewDay" data-k="${today}">Today</button>`}
+          <button type="button" class="icon sm" data-a="setViewDay" data-k="${shiftKey(viewDay, 1)}" ${viewDay >= today ? "disabled" : ""} aria-label="Next day">›</button>
+        </div>
+      </div>
+      <div class="row between wrap" style="gap:8px">
+        <span class="word-badge">${m.word ? `My word for 2027: <b>${esc(m.word)}</b>` : "Set your word for 2027 in settings"}${m.dailyQuote ? ` · <span class="mute">${esc(m.dailyQuote)}</span>` : ""}</span>
+        <button type="button" class="ghost sm" data-a="openSettingsTab" data-tab="prefs">Personalize</button>
+      </div>
+    </header>
+
+    <div class="stats">
+      <a href="#today" class="stat-card" data-a="scrollTo" data-target="habitsCard">
+        <b>${habitsDoneCount(viewDay)}/${habits.length}</b>
+        <small>habits${isToday ? " today" : ""}</small>
+      </a>
+      <a href="#today" class="stat-card" data-a="scrollTo" data-target="todoCard">
+        <b>${activeLeft}</b>
+        <small>tasks left</small>
+      </a>
+      <a href="#goals" class="stat-card">
+        <b>${avgGoalPct()}%</b>
+        <small>goals avg</small>
+      </a>
+      <button type="button" class="stat-card" data-a="openTimer">
+        <b>${focusToday}m</b>
+        <small>focus time</small>
+      </button>
+    </div>
+
+    ${plansToday.length ? `
+    <section class="card" style="padding:14px 18px">
+      <div class="row between">
+        <h2>${isToday ? "Today's plans" : "Plans for " + shortDate(viewDay)}</h2>
+        <button type="button" class="ghost sm" data-a="openDay" data-k="${viewDay}" data-tab="plans">Manage</button>
+      </div>
+      <div class="row wrap" style="gap:6px">
+        ${plansToday.map(p => `<span class="tag accent">${p.time ? `<b>${esc(p.time)}</b> ` : ""}${esc(p.text)}</span>`).join("")}
+      </div>
+    </section>` : ""}
+
+    <div class="grid-2">
+      <!-- TO-DO CARD -->
+      <section class="card" id="todoCard">
+        <div class="row between wrap">
+          <h2>To-do</h2>
+          <div class="seg" role="group" aria-label="Filter tasks">
+            ${[["all", "All"], ["active", "Active"], ["high", "High"], ["done", "Done"]].map(([id, lbl]) =>
+              `<button type="button" data-a="todoFilter" data-v="${id}" aria-pressed="${todoFilter === id}">${lbl}</button>`
+            ).join("")}
+          </div>
+        </div>
+
+        <form class="col" style="gap:8px" data-f="addTodo">
+          <div class="row">
+            <input type="text" id="newTodoText" placeholder="Add a task…" maxlength="200" aria-label="New task">
+            <button type="button" class="icon" data-a="toggleTodoExtra" aria-label="Task options" title="Priority, due date & goal link">${showTodoExtra ? "−" : "+"}</button>
+            <button type="submit" class="primary">Add</button>
+          </div>
+          ${showTodoExtra ? `
+          <div class="extra-fields">
+            <div class="field">
+              <label for="newTodoPrio">Priority</label>
+              <select id="newTodoPrio">
+                <option value="normal">Normal</option>
+                <option value="high">High</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="newTodoDue">Due date</label>
+              <input type="date" id="newTodoDue" value="">
+            </div>
+            <div class="field">
+              <label for="newTodoGoal">Goal link</label>
+              <select id="newTodoGoal">
+                <option value="">None</option>
+                ${m.goals.map(g => `<option value="${g.id}">${esc(g.title)}</option>`).join("")}
+              </select>
+            </div>
+          </div>` : ""}
+        </form>
+
+        ${overdueCount ? `
+        <div class="row between" style="padding:8px 12px;border-radius:14px;background:rgba(255,107,129,.1);border:1px solid rgba(255,107,129,.25)">
+          <span class="small">${overdueCount} overdue task${overdueCount === 1 ? "" : "s"}</span>
+          <button type="button" class="sm" data-a="moveOverdue">Move to today</button>
+        </div>` : ""}
+
+        <div class="item-list">
+          ${visibleTodos.map(t => {
+            if (editingKey === "todo:" + t.id) {
+              return `<form class="col" style="padding:10px;border-radius:16px;background:rgba(0,0,0,.28);gap:8px" data-f="editTodo" data-id="${t.id}">
+                <input type="text" id="editTodoText" value="${esc(t.text)}" maxlength="200">
+                <div class="extra-fields" style="background:transparent;border:0;padding:0">
+                  <select id="editTodoPrio">
+                    <option value="normal" ${t.priority === "normal" ? "selected" : ""}>Normal</option>
+                    <option value="high" ${t.priority === "high" ? "selected" : ""}>High</option>
+                    <option value="low" ${t.priority === "low" ? "selected" : ""}>Low</option>
+                  </select>
+                  <input type="date" id="editTodoDue" value="${esc(t.due || "")}">
+                  <select id="editTodoGoal">
+                    <option value="">No goal</option>
+                    ${m.goals.map(g => `<option value="${g.id}" ${t.goalId === g.id ? "selected" : ""}>${esc(g.title)}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="row" style="justify-content:flex-end">
+                  <button type="button" class="sm ghost" data-a="cancelEdit">Cancel</button>
+                  <button type="submit" class="sm primary">Save</button>
+                </div>
+              </form>`;
+            }
+            const dl = !t.done ? dueLabel(t.due) : null;
+            const gObj = t.goalId ? goalMap.get(t.goalId) : null;
+            return `<div class="item-row">
+              <input type="checkbox" data-a="tickTodo" data-id="${t.id}" ${t.done ? "checked" : ""} aria-label="Mark ${esc(t.text)} done">
+              <div class="item-main">
+                <button type="button" class="text item-title ${t.done ? "done" : ""}" data-a="startEdit" data-key="todo:${t.id}">
+                  ${t.priority === "high" && !t.done ? `<span class="prio-dot high"></span> ` : ""}${esc(t.text)}
+                </button>
+                ${(dl || gObj || t.priority === "high") ? `<div class="item-meta">
+                  ${t.priority === "high" && !t.done ? `<span class="tag high">High</span>` : ""}
+                  ${dl ? `<span class="tag ${dl.cls}">${esc(dl.text)}</span>` : ""}
+                  ${gObj ? `<span class="tag accent">${esc(gObj.title)}</span>` : ""}
+                </div>` : ""}
+              </div>
+              <div class="item-actions">
+                <button type="button" class="ghost icon sm" data-a="delTodo" data-id="${t.id}" aria-label="Delete ${esc(t.text)}">✕</button>
+              </div>
+            </div>`;
+          }).join("") || `<p class="mute" style="padding:8px 4px">${todoFilter === "all" ? "Nothing on your list yet. Add your top priority above." : "No tasks match this filter."}</p>`}
+        </div>
+
+        ${allTodos.some(t => t.done) ? `<div class="row" style="justify-content:flex-end"><button type="button" class="ghost sm" data-a="clearDone">Clear finished tasks</button></div>` : ""}
+      </section>
+
+      <!-- HABITS CARD -->
+      <section class="card" id="habitsCard">
+        <div class="row between wrap">
+          <h2>Habits</h2>
+          <span class="small mute">${habitsDoneCount(viewDay)} of ${habits.length} done</span>
+        </div>
+
+        <div class="item-list">
+          ${habits.map(hb => {
+            const done = !!dayData(viewDay).h?.[hb.id];
+            const st = habitStreak(hb.id, viewDay);
+            const wkDone = weekDoneForHabit(hb.id, viewDay);
+            const tgt = hb.target || 7;
+            const last7 = [-6, -5, -4, -3, -2, -1, 0].map(n => shiftKey(viewDay, n));
+            return `<div class="item-row">
+              <input type="checkbox" data-a="toggleHabit" data-id="${hb.id}" data-k="${viewDay}" ${done ? "checked" : ""} ${isFuture ? "disabled" : ""} aria-label="${esc(hb.name)} done">
+              <div class="item-main">
+                <div class="row between" style="gap:6px">
+                  <button type="button" class="text item-title ${done ? "mute" : ""}" data-a="openHabit" data-id="${hb.id}" title="Edit habit">${esc(hb.name)}</button>
+                  <div class="row" style="gap:6px">
+                    <span class="tag ${wkDone >= tgt ? "ok" : ""}" title="Completed this week vs weekly target">${wkDone}/${tgt} wk</span>
+                    ${st ? `<span class="streak-badge" title="Current streak">🔥 ${st}</span>` : ""}
+                  </div>
+                </div>
+                <div class="habit-dots">
+                  ${last7.map(dk => {
+                    const isOn = !!dayData(dk).h?.[hb.id];
+                    const letter = fromKey(dk).toLocaleDateString("en-GB", { weekday: "narrow" });
+                    return `<button type="button" class="hdot ${isOn ? "on" : ""} ${dk === viewDay ? "today" : ""}" data-a="toggleHabitDot" data-id="${hb.id}" data-k="${dk}" title="${shortDate(dk)}">${letter}</button>`;
+                  }).join("")}
+                </div>
+              </div>
+            </div>`;
+          }).join("") || `<p class="mute">Add your first daily habit below.</p>`}
+        </div>
+
+        <form class="row" data-f="addHabit">
+          <input type="text" id="newHabitName" placeholder="Add a habit…" maxlength="80" aria-label="New habit">
+          <select id="newHabitTarget" style="width:94px;flex:none" aria-label="Weekly target">
+            <option value="7">7×/wk</option>
+            <option value="6">6×/wk</option>
+            <option value="5">5×/wk</option>
+            <option value="4">4×/wk</option>
+            <option value="3">3×/wk</option>
+            <option value="2">2×/wk</option>
+            <option value="1">1×/wk</option>
+          </select>
+          <button type="submit" class="primary">Add</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="row between">
+          <h2>Mood &amp; Energy</h2>
+          ${dayData(viewDay).mood != null ? `<button type="button" class="ghost sm" data-a="clearMood" data-k="${viewDay}">Clear</button>` : ""}
+        </div>
+        ${renderMoodPicker(viewDay)}
+        <div class="divider"></div>
+        ${renderEnergyPicker(viewDay)}
+      </section>
+
+      <section class="card">
+        <h2>Reflection</h2>
+        ${renderJournalBox(viewDay, false)}
+      </section>
+    </div>
+
+    ${renderWeekBar()}`;
+  },
+
+  goals() {
+    const g = meta().goals;
+    const total = avgGoalPct();
+    const left = daysLeftIn2027();
+    const totalMs = g.reduce((s, x) => s + (x.milestones?.length || 0), 0);
+    const doneMs = g.reduce((s, x) => s + (x.milestones?.filter(m => m.done).length || 0), 0);
+    const allTodos = todos();
+
+    return `
+    <section class="card" style="align-items:center;text-align:center;padding:24px 20px">
+      <p class="small mute" style="text-transform:uppercase;letter-spacing:.08em">2027 Goal Progress</p>
+      <div class="big">${total}%</div>
+      <div class="row wrap" style="justify-content:center;gap:8px;margin-top:4px">
+        <span class="tag accent">${left}</span>
+        <span class="tag">${g.length} goal${g.length === 1 ? "" : "s"}</span>
+        ${totalMs ? `<span class="tag ok">${doneMs}/${totalMs} milestones</span>` : ""}
+        <span class="tag">${Math.round(totalFocusMin() / 60 * 10) / 10}h focused</span>
+      </div>
+    </section>
+
+    ${g.map(x => {
+      const ms = x.milestones || [];
+      const linkedTasks = allTodos.filter(t => t.goalId === x.id && !t.done).length;
+      const dl = x.targetDate ? dueLabel(x.targetDate) : null;
+      return `<section class="card">
+        <div class="row between wrap" style="align-items:flex-start">
+          <div class="col grow" style="gap:4px">
+            <div class="row wrap" style="gap:6px">
+              <h2>${esc(x.title)}</h2>
+              ${x.category ? `<span class="tag">${esc(x.category)}</span>` : ""}
+              ${dl ? `<span class="tag ${dl.cls}">${esc(dl.text)}</span>` : ""}
+            </div>
+            ${x.why ? `<p class="small mute">${esc(x.why)}</p>` : ""}
+            ${linkedTasks ? `<span class="small mute">${linkedTasks} linked active task${linkedTasks === 1 ? "" : "s"}</span>` : ""}
+          </div>
+          <div class="row" style="gap:6px">
+            <span style="font:700 1.45rem var(--serif);color:var(--accent-soft)" class="num">${x.p}%</span>
+            <button type="button" class="ghost sm" data-a="openGoal" data-id="${x.id}">Edit</button>
+          </div>
+        </div>
+
+        <div class="bar" role="progressbar" aria-valuenow="${x.p}" aria-valuemin="0" aria-valuemax="100">
+          <i style="width:${x.p}%"></i>
+        </div>
+
+        ${(!x.autoProgress || !ms.length) ? `
+        <div class="row between">
+          <button type="button" class="sm" data-a="stepGoal" data-id="${x.id}" data-n="-5" ${x.p <= 0 ? "disabled" : ""}>− 5%</button>
+          <input type="range" min="0" max="100" step="5" value="${x.p}" data-input="goalRange" data-id="${x.id}" style="max-width:220px" aria-label="Progress for ${esc(x.title)}">
+          <button type="button" class="sm primary" data-a="stepGoal" data-id="${x.id}" data-n="5" ${x.p >= 100 ? "disabled" : ""}>+ 5%</button>
+        </div>` : `<p class="small mute">Auto-calculated from ${ms.filter(m => m.done).length}/${ms.length} milestones completed</p>`}
+
+        <div class="milestones">
+          <div class="row between">
+            <span class="small mute" style="font-weight:600">Milestones</span>
+            ${ms.length ? `<button type="button" class="ghost sm" data-a="toggleGoalAuto" data-id="${x.id}">${x.autoProgress ? "Switch to manual %" : "Auto from milestones"}</button>` : ""}
+          </div>
+          ${ms.map(item => `
+          <div class="ms-row">
+            <input type="checkbox" data-a="toggleMs" data-gid="${x.id}" data-mid="${item.id}" ${item.done ? "checked" : ""} aria-label="${esc(item.text)}">
+            <span class="grow ${item.done ? "done" : ""}">${esc(item.text)}</span>
+            <button type="button" class="ghost icon sm" data-a="delMs" data-gid="${x.id}" data-mid="${item.id}" aria-label="Remove milestone">✕</button>
+          </div>`).join("") || `<p class="small mute">Break this goal into small concrete steps to make progress real.</p>`}
+          <form class="row" data-f="addMs" data-gid="${x.id}" style="margin-top:4px">
+            <input type="text" placeholder="Add a milestone step…" maxlength="160" aria-label="New milestone for ${esc(x.title)}">
+            <button type="submit" class="sm">Add</button>
+          </form>
+        </div>
+      </section>`;
+    }).join("")}
+
+    <section class="card">
+      <h2>Add a new goal</h2>
+      <form class="col" style="gap:10px" data-f="addGoal">
+        <div class="row wrap">
+          <input type="text" id="newGoalTitle" class="grow" placeholder="What do you want to achieve in 2027?" maxlength="160">
+          <input type="text" id="newGoalCat" placeholder="Category (e.g. Health)" maxlength="30" style="width:160px;flex:none">
+        </div>
+        <div class="row wrap">
+          <input type="text" id="newGoalWhy" class="grow" placeholder="Why does this matter to you? (optional)" maxlength="200">
+          <input type="date" id="newGoalDate" style="width:170px;flex:none" aria-label="Target date">
+          <button type="submit" class="primary">Add goal</button>
+        </div>
+      </form>
+    </section>`;
+  },
+
+  calendar() {
+    const y = calMonth.getFullYear(), m = calMonth.getMonth();
+    const ws = meta().weekStart ?? 1;
+    const firstDow = new Date(y, m, 1).getDay();
+    const lead = (firstDow - ws + 7) % 7;
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const dowLabels = ws === 1 ? ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"] : ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+    const tasksByDue = {};
+    todos().forEach(t => {
+      if (t.due) {
+        (tasksByDue[t.due] = tasksByDue[t.due] || []).push(t);
+      }
+    });
+
+    let cells = dowLabels.map(d => `<span class="dow">${d}</span>`).join("") + "<span></span>".repeat(lead);
+    for (let d = 1; d <= daysInMonth; d++) {
+      const k = keyOf(new Date(y, m, d));
+      const p = plansOf(k);
+      const due = tasksByDue[k] || [];
+      const md = dayData(k).mood;
+      const items = [
+        ...p.map(x => `<span class="chip ${x.done ? "done" : ""}">${x.time ? esc(x.time) + " " : ""}${esc(x.text)}</span>`),
+        ...due.map(t => `<span class="chip task ${t.done ? "done" : ""}">${esc(t.text)}</span>`)
+      ];
+      cells += `<button type="button" class="${k === today ? "now" : ""}" data-a="openDay" data-k="${k}" data-tab="plans" aria-label="${niceDate(k)}, ${p.length} plans, ${due.length} due tasks">
+        <span class="day-top"><span>${d}</span>${md != null ? `<i class="mdot" style="--c:var(${MOODS[md][1]})"></i>` : ""}</span>
+        ${items.slice(0, 2).join("")}
+        ${items.length > 2 ? `<small class="mute" style="font-size:.66rem">+${items.length - 2}</small>` : ""}
+      </button>`;
+    }
+
+    // Upcoming combined list (plans + due tasks)
+    const upcomingItems = [];
+    Object.keys(docs).forEach(docId => {
+      if (!docId.startsWith("p-")) return;
+      Object.entries(docs[docId].days || {}).forEach(([k, arr]) => {
+        if (k >= today) arr.forEach(p => upcomingItems.push({ k, kind: "plan", text: p.text, time: p.time, done: p.done }));
+      });
+    });
+    todos().forEach(t => {
+      if (t.due && t.due >= today && !t.done) {
+        upcomingItems.push({ k: t.due, kind: "task", text: t.text, prio: t.priority });
+      }
+    });
+    upcomingItems.sort((a, b) => a.k.localeCompare(b.k) || (a.time || "").localeCompare(b.time || ""));
+
+    return `
+    <section class="card">
+      <div class="row between wrap">
+        <div class="row" style="gap:8px">
+          <button type="button" class="icon sm" data-a="calShift" data-n="-1" aria-label="Previous month">‹</button>
+          <h1 style="font-size:1.55rem">${MONTHS[m]} ${y}</h1>
+          <button type="button" class="icon sm" data-a="calShift" data-n="1" aria-label="Next month">›</button>
+        </div>
+        <button type="button" class="sm" data-a="calToday">Jump to Today</button>
+      </div>
+      <div class="cal">${cells}</div>
+      <div class="row wrap small mute" style="gap:12px">
+        <span class="row" style="gap:5px"><span class="chip" style="width:12px;height:8px;padding:0"></span> Plan</span>
+        <span class="row" style="gap:5px"><span class="chip task" style="width:12px;height:8px;padding:0"></span> Due task</span>
+        <span class="row" style="gap:5px"><i style="width:8px;height:8px;border-radius:50%;background:var(--accent);display:block"></i> Mood logged</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Coming up</h2>
+      <div class="item-list">
+        ${upcomingItems.slice(0, 8).map(item => {
+          const dl = dueLabel(item.k);
+          return `<button type="button" class="item-row text" style="width:100%;align-items:center" data-a="openDay" data-k="${item.k}" data-tab="plans">
+            <span class="tag ${item.kind === "plan" ? "accent" : dl?.cls || ""}" style="min-width:74px;justify-content:center">${dl ? esc(dl.text) : shortDate(item.k)}</span>
+            <span class="grow ${item.done ? "done" : ""}">${item.time ? `<b>${esc(item.time)}</b> · ` : ""}${esc(item.text)}</span>
+            <span class="small mute">${item.kind === "plan" ? "Plan" : "Task"}</span>
+          </button>`;
+        }).join("") || `<p class="mute">No upcoming plans or due tasks yet. Tap any calendar date to add one.</p>`}
+      </div>
+    </section>`;
+  },
+
+  year() {
+    const ws = meta().weekStart ?? 1;
+    const prefix = "d-" + yearView + "-";
+    const yearDays = [];
+    Object.keys(docs).forEach(docId => {
+      if (!docId.startsWith(prefix)) return;
+      Object.entries(docs[docId].days || {}).forEach(([k, v]) => yearDays.push([k, v]));
+    });
+
+    const tabBar = `
+    <section class="card">
+      <div class="row between wrap">
+        <div class="row" style="gap:8px">
+          <button type="button" class="icon sm" data-a="yearShift" data-n="-1" aria-label="Previous year">‹</button>
+          <h1>${yearView}</h1>
+          <button type="button" class="icon sm" data-a="yearShift" data-n="1" aria-label="Next year">›</button>
+        </div>
+        <div class="seg" role="group" aria-label="Year view">
+          ${[["moods", "Moods"], ["habits", "Habits"], ["journal", "Journal"], ["insights", "Insights"]].map(([id, lbl]) =>
+            `<button type="button" data-a="yearTab" data-v="${id}" aria-pressed="${yearTab === id}">${lbl}</button>`
+          ).join("")}
+        </div>
+      </div>
+    </section>`;
+
+    if (yearTab === "moods") {
+      const counts = MOODS.map((_, i) => yearDays.filter(([, d]) => d.mood === i).length);
+      const totalLogged = counts.reduce((a, b) => a + b, 0);
+      const avgScore = totalLogged ? (counts.reduce((s, c, i) => s + c * MOODS[i][2], 0) / totalLogged).toFixed(1) : "—";
+
+      return tabBar + `
+      <section class="card">
+        <div class="row between wrap">
+          <h2>${yearView} in moods</h2>
+          <span class="tag accent">${totalLogged} logged · Avg ${avgScore}/5</span>
+        </div>
+        <div class="legend">
+          ${MOODS.map(([n, c], i) => `<span style="--c:var(${c})"><i></i>${n} <b>${counts[i]}</b></span>`).join("")}
+        </div>
+      </section>
+      <div class="months">
+        ${MONTHS.map((name, m) => {
+          const lead = (new Date(yearView, m, 1).getDay() - ws + 7) % 7;
+          const n = new Date(yearView, m + 1, 0).getDate();
+          let c = "<span></span>".repeat(lead);
+          for (let d = 1; d <= n; d++) {
+            const k = keyOf(new Date(yearView, m, d));
+            const md = dayData(k).mood;
+            c += `<button type="button" class="${k === today ? "now" : ""}" data-a="openDay" data-k="${k}" data-tab="checkin" aria-label="${niceDate(k)}${md != null ? ", " + MOODS[md][0] : ""}">
+              <i ${md != null ? `style="--c:var(${MOODS[md][1]})"` : ""}></i>
+            </button>`;
+          }
+          return `<section class="card"><h3>${name}</h3><div class="dots">${c}</div></section>`;
+        }).join("")}
+      </div>`;
+    }
+
+    if (yearTab === "habits") {
+      const habits = activeHabits();
+      const targetHabit = habitFilter !== "all" ? habits.find(h => h.id === habitFilter) : null;
+      const denom = targetHabit ? 1 : (habits.length || 1);
+
+      return tabBar + `
+      <section class="card">
+        <div class="row between wrap">
+          <h2>Habit heatmap</h2>
+          <div class="seg" role="group">
+            <button type="button" data-a="habitFilter" data-v="all" aria-pressed="${habitFilter === "all"}">All</button>
+            ${habits.map(h => `<button type="button" data-a="habitFilter" data-v="${h.id}" aria-pressed="${habitFilter === h.id}">${esc(h.name)}</button>`).join("")}
+          </div>
+        </div>
+        <p class="small mute">Darker/brighter squares show higher completion. Tap any day to check in or adjust.</p>
+      </section>
+      <div class="months">
+        ${MONTHS.map((name, m) => {
+          const lead = (new Date(yearView, m, 1).getDay() - ws + 7) % 7;
+          const n = new Date(yearView, m + 1, 0).getDate();
+          let c = "<span></span>".repeat(lead);
+          for (let d = 1; d <= n; d++) {
+            const k = keyOf(new Date(yearView, m, d));
+            const done = targetHabit ? (dayData(k).h?.[targetHabit.id] ? 1 : 0) : habitsDoneCount(k);
+            const ratio = done / denom;
+            const style = done > 0 ? `style="--c:color-mix(in srgb, var(--accent) ${Math.round(28 + ratio * 72)}%, #1b1318)"` : "";
+            c += `<button type="button" class="${k === today ? "now" : ""}" data-a="openDay" data-k="${k}" data-tab="checkin" aria-label="${niceDate(k)}: ${done}/${denom}">
+              <i ${style}></i>
+            </button>`;
+          }
+          return `<section class="card"><h3>${name}</h3><div class="dots heat">${c}</div></section>`;
+        }).join("")}
+      </div>`;
+    }
+
+    if (yearTab === "journal") {
+      const entries = yearDays
+        .filter(([, d]) => (d.journal && d.journal.trim()) || (d.highlight && d.highlight.trim()))
+        .sort((a, b) => b[0].localeCompare(a[0]))
+        .filter(([, d]) => {
+          if (journalMoodFilter !== "all" && String(d.mood) !== journalMoodFilter) return false;
+          if (journalQuery.trim()) {
+            const q = journalQuery.toLowerCase();
+            return (d.journal || "").toLowerCase().includes(q) || (d.highlight || "").toLowerCase().includes(q);
+          }
+          return true;
+        });
+
+      return tabBar + `
+      <section class="card">
+        <div class="row wrap">
+          <input type="text" id="journalSearch" class="grow" placeholder="Search journal entries & highlights…" value="${esc(journalQuery)}">
+          <select id="journalMoodSel" style="width:140px;flex:none" aria-label="Filter by mood">
+            <option value="all" ${journalMoodFilter === "all" ? "selected" : ""}>All moods</option>
+            ${MOODS.map(([n], i) => `<option value="${i}" ${journalMoodFilter === String(i) ? "selected" : ""}>${n}</option>`).join("")}
+          </select>
+        </div>
+        <div class="col" style="gap:10px">
+          ${entries.map(([k, d]) => `
+          <div class="jlog-card">
+            <div class="row between wrap">
+              <div class="row" style="gap:8px">
+                <b style="font-family:var(--serif)">${shortDate(k)}</b>
+                ${d.mood != null ? `<span class="tag"><i style="width:8px;height:8px;border-radius:50%;background:var(${MOODS[d.mood][1]});display:inline-block"></i> ${MOODS[d.mood][0]}</span>` : ""}
+                ${d.energy ? `<span class="tag">Energy ${d.energy}/5</span>` : ""}
+              </div>
+              <button type="button" class="ghost sm" data-a="openDay" data-k="${k}" data-tab="journal">Edit</button>
+            </div>
+            ${d.highlight ? `<p class="small" style="color:var(--accent-soft)">★ ${esc(d.highlight)}</p>` : ""}
+            ${d.journal ? `<p style="white-space:pre-wrap;color:var(--ink-soft)">${esc(d.journal)}</p>` : ""}
+          </div>`).join("") || `<p class="mute">No journal entries found for ${yearView}. Write your first reflection on the Today page.</p>`}
+        </div>
+      </section>`;
+    }
+
+    // Insights tab
+    const habits = activeHabits();
+    const last30 = Array.from({ length: 30 }, (_, i) => shiftKey(today, -i));
+    const totalPossible30 = habits.length * 30 || 1;
+    const totalDone30 = last30.reduce((s, k) => s + habitsDoneCount(k), 0);
+    const consistency30 = Math.round((totalDone30 / totalPossible30) * 100);
+    const completedTasks = todos().filter(t => t.done).length;
+    const focus30 = totalFocusForGoalDays(30);
+
+    // Mood vs Habit correlation (all logged days with mood)
+    const allMoodDays = [];
+    Object.keys(docs).forEach(docId => {
+      if (!docId.startsWith("d-")) return;
+      Object.values(docs[docId].days || {}).forEach(d => { if (d.mood != null) allMoodDays.push(d); });
+    });
+
+    const corrRows = habits.map(hb => {
+      const withH = allMoodDays.filter(d => d.h?.[hb.id]);
+      const withoutH = allMoodDays.filter(d => !d.h?.[hb.id]);
+      const avgWith = withH.length ? withH.reduce((s, d) => s + MOODS[d.mood][2], 0) / withH.length : null;
+      const avgWithout = withoutH.length ? withoutH.reduce((s, d) => s + MOODS[d.mood][2], 0) / withoutH.length : null;
+      return { name: hb.name, avgWith, avgWithout, n: withH.length };
+    });
+
+    return tabBar + `
+    <div class="stats">
+      <div class="stat-card" style="cursor:default"><b>${consistency30}%</b><small>30-day consistency</small></div>
+      <div class="stat-card" style="cursor:default"><b>${focus30}m</b><small>focus (30d)</small></div>
+      <div class="stat-card" style="cursor:default"><b>${completedTasks}</b><small>tasks done</small></div>
+      <div class="stat-card" style="cursor:default"><b>${allMoodDays.length}</b><small>moods logged</small></div>
+    </div>
+
+    <section class="card">
+      <h2>Habit streaks &amp; 30-day rate</h2>
+      <div class="col" style="gap:12px">
+        ${habits.map(hb => {
+          const done30 = last30.filter(k => dayData(k).h?.[hb.id]).length;
+          const pct = Math.round((done30 / 30) * 100);
+          return `<div class="insight-row">
+            <div class="row between">
+              <span><b>${esc(hb.name)}</b> <span class="small mute">(${done30}/30 days)</span></span>
+              <span class="small num">🔥 ${habitStreak(hb.id)} · Best ${bestStreak(hb.id)}</span>
+            </div>
+            <div class="bar"><i style="width:${pct}%"></i></div>
+          </div>`;
+        }).join("") || `<p class="mute">Add habits to track streaks and consistency.</p>`}
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Mood vs. habit impact</h2>
+      <p class="small mute">Average mood score (1–5) on days you complete each habit vs. days you don't.</p>
+      <div class="col" style="gap:10px">
+        ${allMoodDays.length >= 2 ? corrRows.map(r => `
+          <div class="corr-bar">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.name)}</span>
+            <div class="bar" style="height:10px"><i style="width:${r.avgWith ? (r.avgWith / 5) * 100 : 0}%"></i></div>
+            <span class="small num" style="text-align:right">${r.avgWith ? r.avgWith.toFixed(1) + "/5" : "—"}</span>
+          </div>
+          ${r.avgWith != null && r.avgWithout != null ? `<p class="small mute" style="margin:-6px 0 2px 118px">${r.avgWith > r.avgWithout ? `+${(r.avgWith - r.avgWithout).toFixed(1)} higher mood on ${esc(r.name)} days` : `Similar mood with/without (${r.avgWithout.toFixed(1)} vs ${r.avgWith.toFixed(1)})`}</p>` : ""}
+        `).join("") : `<p class="mute">Log at least 2 days of moods and habits to see which habits boost your mood most.</p>`}
+      </div>
+    </section>`;
+  }
+};
+
+/* ---------- Sheets & Modals ---------- */
+function openDialog(el) {
+  if (!el.open) el.showModal();
+}
+function closeDialog(el) {
+  if (!el.open) return;
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return el.close();
+  el.classList.add("closing");
+  setTimeout(() => { el.classList.remove("closing"); el.close(); }, 180);
+}
+
+function renderSheet() {
+  if (!sheet) return;
+  const el = $("#sheetBody");
+  if (sheet.kind === "day") {
+    const k = sheet.k;
+    const tab = sheet.tab || "plans";
+    const isFuture = k > today;
+    const pList = plansOf(k);
+    const habits = activeHabits();
+
+    let body = "";
+    if (tab === "plans") {
+      body = `
+        <div class="item-list">
+          ${pList.map(p => `
+          <div class="item-row" style="align-items:center">
+            <input type="checkbox" data-a="togglePlan" data-k="${k}" data-id="${p.id}" ${p.done ? "checked" : ""} aria-label="Done">
+            <div class="item-main">
+              <span class="${p.done ? "done" : ""}">${p.time ? `<b>${esc(p.time)}</b> · ` : ""}${esc(p.text)}</span>
+              ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}
+            </div>
+            <button type="button" class="ghost sm" data-a="planToTodo" data-k="${k}" data-id="${p.id}" title="Copy to To-Do list">→ Task</button>
+            <button type="button" class="ghost icon sm" data-a="delPlan" data-k="${k}" data-id="${p.id}" aria-label="Delete plan">✕</button>
+          </div>`).join("") || `<p class="mute">No plans scheduled for this day.</p>`}
+        </div>
+        <form class="col" style="gap:8px" data-f="addPlan" data-k="${k}">
+          <input type="text" placeholder="Add a plan…" maxlength="200" aria-label="New plan">
+          <div class="row wrap">
+            <input type="time" style="width:130px;flex:none" aria-label="Time">
+            <select style="flex:1" aria-label="Tag">
+              <option value="">No tag</option>
+              <option value="Academic">Academic</option>
+              <option value="Health">Health</option>
+              <option value="Career">Career</option>
+              <option value="Personal">Personal</option>
+            </select>
+            <button type="submit" class="primary">Add plan</button>
+          </div>
+        </form>`;
+    } else if (tab === "checkin") {
+      body = isFuture
+        ? `<p class="mute">This day hasn't happened yet. Switch to <b>Plans</b> to schedule ahead.</p>`
+        : `<div class="col" style="gap:8px">
+            <h3>Habits</h3>
+            ${habits.map(hb => `<label class="row"><input type="checkbox" data-a="toggleHabit" data-id="${hb.id}" data-k="${k}" ${dayData(k).h?.[hb.id] ? "checked" : ""}><span class="grow">${esc(hb.name)}</span></label>`).join("")}
+           </div>
+           <div class="divider"></div>
+           <h3>Mood</h3>
+           ${renderMoodPicker(k)}
+           ${renderEnergyPicker(k)}`;
+    } else {
+      body = isFuture
+        ? `<p class="mute">Come back on ${shortDate(k)} to write your journal entry.</p>`
+        : renderJournalBox(k, true);
+    }
+
+    el.innerHTML = `
+      <div class="row between">
+        <div class="col" style="gap:2px"><h2 class="grow">${shortDate(k)}</h2><span class="small mute">${niceDate(k)}</span></div>
+        <button type="button" class="sm" data-a="closeSheet">Close</button>
+      </div>
+      <div class="seg" role="group">
+        ${[["plans", "Plans"], ["checkin", "Habits & Mood"], ["journal", "Journal"]].map(([id, lbl]) =>
+          `<button type="button" data-a="sheetTab" data-tab="${id}" aria-pressed="${tab === id}">${lbl}</button>`
+        ).join("")}
+      </div>
+      ${body}`;
+  } else if (sheet.kind === "habit") {
+    const hb = meta().habits.find(x => x.id === sheet.id);
+    if (!hb) { closeDialog($("#sheet")); return; }
+    el.innerHTML = `
+      <div class="row between"><h2>Edit habit</h2><button type="button" class="sm" data-a="closeSheet">Close</button></div>
+      <form class="col" style="gap:12px" data-f="editHabit" data-id="${hb.id}">
+        <div class="field"><label for="ehName">Habit name</label><input type="text" id="ehName" value="${esc(hb.name)}" maxlength="80"></div>
+        <div class="row wrap">
+          <div class="field grow"><label for="ehTarget">Weekly target</label>
+            <select id="ehTarget">${[1,2,3,4,5,6,7].map(n => `<option value="${n}" ${(hb.target||7)===n?"selected":""}>${n}× per week</option>`).join("")}</select>
+          </div>
+          <div class="field grow"><label for="ehCat">Category</label><input type="text" id="ehCat" value="${esc(hb.category || "")}" maxlength="30" placeholder="e.g. Health"></div>
+        </div>
+        <div class="info-box">
+          Current streak: <b>🔥 ${habitStreak(hb.id)} days</b> · Best streak: <b>${bestStreak(hb.id)} days</b>
+        </div>
+        <div class="row between">
+          <button type="button" class="danger sm" data-a="delHabit" data-id="${hb.id}">Delete habit</button>
+          <button type="submit" class="primary">Save changes</button>
+        </div>
+      </form>`;
+  } else if (sheet.kind === "goal") {
+    const g = meta().goals.find(x => x.id === sheet.id);
+    if (!g) { closeDialog($("#sheet")); return; }
+    el.innerHTML = `
+      <div class="row between"><h2>Edit goal</h2><button type="button" class="sm" data-a="closeSheet">Close</button></div>
+      <form class="col" style="gap:12px" data-f="editGoal" data-id="${g.id}">
+        <div class="field"><label for="egTitle">Goal title</label><input type="text" id="egTitle" value="${esc(g.title)}" maxlength="160"></div>
+        <div class="row wrap">
+          <div class="field grow"><label for="egCat">Category</label><input type="text" id="egCat" value="${esc(g.category || "")}" maxlength="30"></div>
+          <div class="field grow"><label for="egDate">Target date</label><input type="date" id="egDate" value="${esc(g.targetDate || "")}"></div>
+        </div>
+        <div class="field"><label for="egWhy">Why this matters</label><textarea id="egWhy" style="min-height:74px" maxlength="300">${esc(g.why || "")}</textarea></div>
+        <div class="row between">
+          <button type="button" class="danger sm" data-a="delGoal" data-id="${g.id}">Delete goal</button>
+          <button type="submit" class="primary">Save goal</button>
+        </div>
+      </form>`;
+  }
+}
+
+function renderSettings() {
+  const m = meta();
+  const el = $("#settingsBody");
+  let body = "";
+
+  if (settingsTab === "sync") {
+    body = `
+      <div class="info-box" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <span class="sync-pill"><i class="dot-status ${syncState === "local" ? "" : syncState}"></i><b>${esc(syncMsg)}</b></span>
+        ${syncCfg.mode !== "local" ? `<button type="button" class="sm primary" data-a="syncNow">Sync now</button>` : ""}
+      </div>
+
+      <div class="col" style="gap:8px">
+        <span class="small mute">Choose where your planner syncs across devices</span>
+        <div class="seg" role="group">
+          <button type="button" data-a="syncMode" data-v="local" aria-pressed="${syncCfg.mode === "local"}">Local Only</button>
+          <button type="button" data-a="syncMode" data-v="gist" aria-pressed="${syncCfg.mode === "gist"}">GitHub Gist (Recommended)</button>
+          <button type="button" data-a="syncMode" data-v="firebase" aria-pressed="${syncCfg.mode === "firebase"}">Firebase</button>
+        </div>
+      </div>
+
+      ${syncCfg.mode === "local" ? `
+      <div class="info-box">
+        Your data stays only in this browser. To use Rebuild 2027 on your phone + laptop automatically for free:
+        <ol>
+          <li>Host this HTML file on <b>GitHub Pages</b>, <b>Netlify Drop</b>, or <b>Cloudflare Pages</b> (free).</li>
+          <li>Install it on your phone (<b>Share → Add to Home Screen</b> on iOS, <b>Install app</b> on Android).</li>
+          <li>Switch to <b>GitHub Gist</b> above for private automatic sync between all devices.</li>
+        </ol>
+      </div>` : ""}
+
+      ${syncCfg.mode === "gist" ? `
+      <form class="col" style="gap:10px" data-f="saveGist">
+        <div class="info-box">
+          <b>Private, free cloud sync via GitHub Gist</b> (no server needed):
+          <ol>
+            <li>Open <a href="https://github.com/settings/tokens/new" target="_blank" rel="noopener">github.com/settings/tokens/new</a> and create a token with <b>only</b> the <code>gist</code> scope.</li>
+            <li>Paste the token below and click <b>Save &amp; Sync</b>. Leave Gist ID blank on your first device — a private Gist is created automatically.</li>
+            <li>On your phone or other laptop, paste the same token + the generated Gist ID.</li>
+          </ol>
+        </div>
+        <div class="field">
+          <label for="gistToken">GitHub Personal Access Token (<code>gist</code> scope)</label>
+          <input type="password" id="gistToken" value="${esc(syncCfg.gistToken)}" placeholder="ghp_... or github_pat_...">
+        </div>
+        <div class="row wrap">
+          <div class="field grow">
+            <label for="gistId">Gist ID (leave blank to auto-create)</label>
+            <input type="text" id="gistId" value="${esc(syncCfg.gistId)}" placeholder="Auto-generated on first sync">
+          </div>
+          ${syncCfg.gistId ? `<button type="button" class="sm" data-a="copyGistId" style="margin-top:18px">Copy ID</button>` : ""}
+        </div>
+        <div class="small mute">Your token is stored only in this browser and is never included in JSON backups or pushed to the Gist.</div>
+        <div class="row between wrap">
+          <button type="button" class="danger sm" data-a="disconnectSync">Disconnect</button>
+          <button type="submit" class="primary">Save &amp; Sync</button>
+        </div>
+      </form>` : ""}
+
+      ${syncCfg.mode === "firebase" ? `
+      <form class="col" style="gap:10px" data-f="saveFirebase">
+        <div class="info-box">
+          <b>Free Spark-tier Firestore sync</b> (checks every 30s + on edit/focus):
+          <ol>
+            <li>Create a free Firebase project → enable <b>Cloud Firestore</b>.</li>
+            <li>Paste your Web App config JSON (needs <code>projectId</code> &amp; <code>apiKey</code>) and pick a private Sync Key.</li>
+            <li>Use the same config + Sync Key on every device.</li>
+          </ol>
+        </div>
+        <div class="field">
+          <label for="fbConfig">Firebase config JSON</label>
+          <textarea id="fbConfig" style="min-height:92px;font-family:monospace;font-size:.8rem" placeholder='{"apiKey":"...","projectId":"..."}'>${esc(syncCfg.fbConfig)}</textarea>
+        </div>
+        <div class="field">
+          <label for="fbKey">Private Sync Key (min 6 chars)</label>
+          <input type="text" id="fbKey" value="${esc(syncCfg.fbKey)}" placeholder="arun-rebuild-2027-secret">
+        </div>
+        <div class="row between wrap">
+          <button type="button" class="danger sm" data-a="disconnectSync">Disconnect</button>
+          <button type="submit" class="primary">Save &amp; Sync</button>
+        </div>
+      </form>` : ""}`;
+  } else if (settingsTab === "backup") {
+    body = `
+      <div class="info-box">
+        Backups never include your GitHub token or Firebase credentials. Use <b>Smart Merge</b> when importing from another device so nothing gets overwritten.
+      </div>
+      <div class="col" style="gap:8px">
+        <h3>Export</h3>
+        <div class="row wrap">
+          <button type="button" class="primary" data-a="exportJson">Download JSON backup</button>
+          <button type="button" data-a="exportCsv">Export CSV log</button>
+          <button type="button" data-a="copySnapshot">Copy JSON</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="col" style="gap:8px">
+        <h3>Import JSON backup</h3>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+        <div class="row wrap">
+          <button type="button" data-a="triggerImport" data-mode="merge">Import &amp; Smart Merge</button>
+          <button type="button" data-a="triggerImport" data-mode="replace">Import &amp; Replace All</button>
+        </div>
+      </div>`;
+  } else {
+    body = `
+      <form class="col" style="gap:12px" data-f="savePrefs">
+        <div class="row wrap">
+          <div class="field grow"><label for="pName">Your name</label><input type="text" id="pName" value="${esc(m.name)}" maxlength="40"></div>
+          <div class="field grow"><label for="pWord">Word for 2027</label><input type="text" id="pWord" value="${esc(m.word)}" maxlength="30"></div>
+        </div>
+        <div class="field"><label for="pQuote">Personal reminder / motto (shown on Today)</label><input type="text" id="pQuote" value="${esc(m.dailyQuote || "")}" maxlength="120" placeholder="Consistency beats intensity."></div>
+        <div class="field">
+          <label>Accent tint</label>
+          <div class="swatches">
+            ${ACCENTS.map(([id, hex, lbl]) => `<button type="button" class="swatch" style="background:${hex}" data-a="setAccent" data-v="${id}" aria-pressed="${(m.accent || "pink") === id}" aria-label="${lbl}" title="${lbl}"></button>`).join("")}
+          </div>
+        </div>
+        <div class="field">
+          <label for="pWeekStart">Week starts on</label>
+          <select id="pWeekStart" style="max-width:200px">
+            <option value="1" ${(m.weekStart ?? 1) === 1 ? "selected" : ""}>Monday</option>
+            <option value="0" ${m.weekStart === 0 ? "selected" : ""}>Sunday</option>
+          </select>
+        </div>
+        <div class="row between wrap" style="margin-top:4px">
+          <button type="button" class="danger sm" data-a="resetData">Clear all data</button>
+          <button type="submit" class="primary">Save preferences</button>
+        </div>
+      </form>`;
+  }
+
+  el.innerHTML = `
+    <div class="row between">
+      <h2>Sync &amp; Settings</h2>
+      <button type="button" class="sm" data-a="closeSettings">Close</button>
+    </div>
+    <div class="seg" role="group">
+      ${[["sync", "Cloud Sync"], ["backup", "Backup"], ["prefs", "Preferences"]].map(([id, lbl]) =>
+        `<button type="button" data-a="settingsTab" data-tab="${id}" aria-pressed="${settingsTab === id}">${lbl}</button>`
+      ).join("")}
+    </div>
+    ${body}`;
+}
+
+function renderTimer() {
+  const mins = Math.floor(timer.remaining / 60);
+  const secs = timer.remaining % 60;
+  const total = (timer.mode === "focus" ? timer.presetMin : timer.breakMin) * 60 || 1;
+  const circ = 2 * Math.PI * 98;
+  const offset = circ * (1 - timer.remaining / total);
+  const lbl = `${pad(mins)}:${pad(secs)}`;
+
+  const railLbl = $("#timerRailLbl"), mLbl = $("#mTimerLbl");
+  if (railLbl) railLbl.textContent = timer.running ? `Focus · ${lbl}` : "Focus Timer";
+  if (mLbl) mLbl.textContent = timer.running ? lbl : "Focus";
+
+  if (!$("#timerModal").open) return;
+  $("#timerBody").innerHTML = `
+    <div class="row between">
+      <h2>${timer.mode === "focus" ? "Focus session" : "Break time"}</h2>
+      <button type="button" class="sm" data-a="closeTimer">Close</button>
+    </div>
+    <div class="seg" style="align-self:center">
+      ${[[15, 3, "15/3"], [25, 5, "25/5"], [50, 10, "50/10"]].map(([f, b, name]) =>
+        `<button type="button" data-a="timerPreset" data-f="${f}" data-b="${b}" aria-pressed="${timer.presetMin === f}">${name}</button>`
+      ).join("")}
+    </div>
+    <div class="timer-ring">
+      <svg viewBox="0 0 224 224">
+        <circle class="track" cx="112" cy="112" r="98"/>
+        <circle class="prog" cx="112" cy="112" r="98" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"/>
+      </svg>
+      <div class="col" style="align-items:center;gap:2px;position:relative">
+        <div class="timer-face">${lbl}</div>
+        <span class="small mute">${timer.mode === "focus" ? "Stay locked in" : "Breathe & reset"}</span>
+      </div>
+    </div>
+    <div class="row" style="justify-content:center;gap:10px">
+      <button type="button" class="primary" style="min-width:120px" data-a="timerToggle">${timer.running ? "Pause" : "Start"}</button>
+      <button type="button" data-a="timerReset">Reset</button>
+      ${timer.mode === "focus" ? `<button type="button" data-a="timerLogNow" title="Log elapsed focus minutes now">+ Log ${timer.presetMin}m</button>` : ""}
+    </div>
+    <p class="small mute" style="text-align:center">Today's total focus: <b class="num">${dayData(today).focusMin || 0} min</b>. Completed sessions auto-log to today.</p>`;
+}
+
+function playChime() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.14 + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.6);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.14);
+      osc.stop(ctx.currentTime + i * 0.14 + 0.62);
+    });
+  } catch (e) {}
+}
+
+function startTimerTick() {
+  clearInterval(timer.interval);
+  timer.running = true;
+  timer.interval = setInterval(() => {
+    timer.remaining--;
+    if (timer.remaining <= 0) {
+      clearInterval(timer.interval);
+      timer.running = false;
+      playChime();
+      if (timer.mode === "focus") {
+        editDay(today, d => { d.focusMin = (d.focusMin || 0) + timer.presetMin; });
+        showToast(`Logged ${timer.presetMin} focus minutes!`);
+        timer.mode = "break";
+        timer.remaining = timer.breakMin * 60;
+      } else {
+        showToast("Break over — ready to focus?");
+        timer.mode = "focus";
+        timer.remaining = timer.presetMin * 60;
+      }
+      refresh();
+    }
+    renderTimer();
+  }, 1000);
+}
+
+/* ---------- Render Engine ---------- */
+function movePill() {
+  const a = $("nav#nav a[aria-current=page]"), p = $("#pill");
+  if (!a || !p) return;
+  p.style.width = a.offsetWidth + "px";
+  p.style.height = a.offsetHeight + "px";
+  p.style.transform = `translate(${a.offsetLeft}px,${a.offsetTop}px)`;
+}
+addEventListener("resize", movePill);
+document.fonts?.ready.then(movePill);
+
+function render() {
+  const m = meta();
+  const brandTxt = (m.word || "Rebuild") + " 2027";
+  $("#brand").textContent = brandTxt;
+  $("#mBrand").textContent = brandTxt;
+  $("#brandSub").textContent = m.name ? `${m.name}'s life planner` : "Personal life planner";
+
+  const mainEl = $("#main");
+  const activeId = document.activeElement?.id;
+  const activeInput = document.activeElement?.matches("textarea,input[type=text],input[type=date]") && activeId !== "journalSearch" ? activeId : null;
+
+  mainEl.innerHTML = views[page]();
+
+  if (shownPage !== page) {
+    shownPage = page;
+    mainEl.classList.remove("enter");
+    void mainEl.offsetWidth;
+    mainEl.classList.add("enter");
+    clearTimeout(enterTimer);
+    enterTimer = setTimeout(() => mainEl.classList.remove("enter"), 800);
+  }
+
+  document.querySelectorAll("nav#nav a").forEach(a => {
+    if (a.getAttribute("href") === "#" + page) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  movePill();
+  if (activeInput) document.getElementById(activeInput)?.focus();
+}
+
+function refresh() {
+  render();
+  if ($("#sheet").open) renderSheet();
+  if ($("#settingsModal").open) renderSettings();
+  renderTimer();
+}
+
+/* ---------- Export / Import ---------- */
+function downloadFile(name, content, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+let importMode = "merge";
+document.addEventListener("change", async e => {
+  if (e.target.id === "importFile") {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      docs = importMode === "merge" ? mergeDocs(docs, parsed) : normalizeDocs(parsed);
+      applyAccent();
+      saveLocal(true);
+      showToast(importMode === "merge" ? "Backup merged cleanly" : "Backup restored");
+      refresh();
+    } catch (err) {
+      showToast("Invalid backup JSON file");
+    }
+    return;
+  }
+  if (e.target.id === "journalMoodSel") {
+    journalMoodFilter = e.target.value;
+    render();
+    return;
+  }
+  if (e.target.dataset.input === "goalRange") {
+    saveLocal(true);
+    render();
+  }
+});
+
+/* ---------- Events ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-a]");
+  if (!b) return;
+  const { a, id, k, v, tab, n, gid, mid } = b.dataset;
+
+  if (a === "scrollTo") {
+    e.preventDefault();
+    document.getElementById(b.dataset.target)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  if (a === "setViewDay") { viewDay = k; editingKey = null; render(); return; }
+  if (a === "todoFilter") { todoFilter = v; render(); return; }
+  if (a === "toggleTodoExtra") { showTodoExtra = !showTodoExtra; render(); return; }
+  if (a === "startEdit") { editingKey = b.dataset.key; render(); $("#editTodoText")?.focus(); return; }
+  if (a === "cancelEdit") { editingKey = null; render(); return; }
+
+  if (a === "tickTodo") {
+    editTodos(l => { const t = l.find(x => x.id === id); if (t) { t.done = b.checked; t.updatedAt = nowTs(); } });
+    refresh();
+    document.querySelector(`[data-a="tickTodo"][data-id="${id}"]`)?.classList.add("pop");
+    return;
+  }
+  if (a === "delTodo") {
+    const idx = todos().findIndex(x => x.id === id);
+    if (idx < 0) return;
+    const old = JSON.parse(JSON.stringify(todos()[idx]));
+    editTodos((l, del) => { l.splice(idx, 1); del[id] = nowTs(); });
+    showToast("Task deleted", () => editTodos((l, del) => { delete del[id]; l.splice(idx, 0, old); }));
+    refresh(); return;
+  }
+  if (a === "moveOverdue") {
+    editTodos(l => l.forEach(t => { if (!t.done && t.due && t.due < today) { t.due = today; t.updatedAt = nowTs(); } }));
+    showToast("Overdue tasks moved to today"); refresh(); return;
+  }
+  if (a === "clearDone") {
+    const removed = todos().filter(t => t.done).map(t => JSON.parse(JSON.stringify(t)));
+    editTodos((l, del) => {
+      const ts = nowTs();
+      for (let i = l.length - 1; i >= 0; i--) {
+        if (l[i].done) { del[l[i].id] = ts; l.splice(i, 1); }
+      }
+    });
+    showToast(`Cleared ${removed.length} finished task${removed.length === 1 ? "" : "s"}`, () => {
+      editTodos((l, del) => removed.forEach(t => { delete del[t.id]; l.push(t); }));
+    });
+    refresh(); return;
+  }
+
+  if (a === "toggleHabit" || a === "toggleHabitDot") {
+    const targetK = k || viewDay;
+    if (targetK > today) return;
+    editDay(targetK, d => {
+      d.h = d.h || {};
+      const next = a === "toggleHabitDot" ? !d.h[id] : b.checked;
+      if (next) d.h[id] = true; else delete d.h[id];
+    });
+    refresh();
+    if (a === "toggleHabit") document.querySelector(`[data-a="toggleHabit"][data-id="${id}"]`)?.classList.add("pop");
+    return;
+  }
+
+  if (a === "mood") {
+    editDay(k, d => { d.mood = Number(b.dataset.i); });
+    refresh();
+    document.querySelector(`[data-a="mood"][data-k="${k}"][data-i="${b.dataset.i}"] i`)?.classList.add("pop");
+    return;
+  }
+  if (a === "clearMood") {
+    const old = dayData(k).mood;
+    editDay(k, d => { delete d.mood; });
+    showToast("Mood cleared", () => editDay(k, d => { d.mood = old; }));
+    refresh(); return;
+  }
+  if (a === "energy") {
+    const val = Number(v);
+    editDay(k, d => { if (d.energy === val) delete d.energy; else d.energy = val; });
+    refresh(); return;
+  }
+  if (a === "prompt") {
+    promptIdx = (promptIdx + 1) % PROMPTS.length;
+    const ta = document.querySelector(`[data-input="journal"][data-k="${k}"]`);
+    if (ta) { ta.placeholder = PROMPTS[promptIdx]; ta.focus(); }
+    return;
+  }
+  if (a === "clearJournal") {
+    const old = dayData(k).journal;
+    editDay(k, d => { delete d.journal; });
+    showToast("Entry cleared", () => editDay(k, d => { d.journal = old; }));
+    refresh(); return;
+  }
+
+  if (a === "stepGoal") {
+    editMeta(m => {
+      const g = m.goals.find(x => x.id === id);
+      if (g) { g.p = Math.max(0, Math.min(100, (g.p || 0) + Number(n))); g.updatedAt = nowTs(); }
+    });
+    refresh(); return;
+  }
+  if (a === "toggleGoalAuto") {
+    editMeta(m => {
+      const g = m.goals.find(x => x.id === id);
+      if (g) { g.autoProgress = !g.autoProgress; syncGoalProgress(g); g.updatedAt = nowTs(); }
+    });
+    refresh(); return;
+  }
+  if (a === "toggleMs") {
+    editMeta(m => {
+      const g = m.goals.find(x => x.id === gid);
+      const ms = g?.milestones?.find(x => x.id === mid);
+      if (ms) { ms.done = b.checked; syncGoalProgress(g); g.updatedAt = nowTs(); }
+    });
+    refresh(); return;
+  }
+  if (a === "delMs") {
+    editMeta(m => {
+      const g = m.goals.find(x => x.id === gid);
+      if (g?.milestones) {
+        g.milestones = g.milestones.filter(x => x.id !== mid);
+        syncGoalProgress(g); g.updatedAt = nowTs();
+      }
+    });
+    refresh(); return;
+  }
+  if (a === "delGoal") {
+    const idx = meta().goals.findIndex(x => x.id === id);
+    if (idx < 0) return;
+    const old = JSON.parse(JSON.stringify(meta().goals[idx]));
+    editMeta(m => { m.goals.splice(idx, 1); m.deletedGoals[id] = nowTs(); });
+    closeDialog($("#sheet"));
+    showToast("Goal deleted", () => editMeta(m => { delete m.deletedGoals[id]; m.goals.splice(idx, 0, old); }));
+    refresh(); return;
+  }
+  if (a === "delHabit") {
+    const idx = meta().habits.findIndex(x => x.id === id);
+    if (idx < 0) return;
+    const old = JSON.parse(JSON.stringify(meta().habits[idx]));
+    editMeta(m => { m.habits.splice(idx, 1); m.deletedHabits[id] = nowTs(); });
+    closeDialog($("#sheet"));
+    showToast("Habit deleted", () => editMeta(m => { delete m.deletedHabits[id]; m.habits.splice(idx, 0, old); }));
+    refresh(); return;
+  }
+
+  if (a === "calShift") { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + Number(n), 1); render(); return; }
+  if (a === "calToday") { const d = fromKey(today); calMonth = new Date(d.getFullYear(), d.getMonth(), 1); render(); return; }
+  if (a === "yearShift") { yearView += Number(n); render(); return; }
+  if (a === "yearTab") { yearTab = v; render(); return; }
+  if (a === "habitFilter") { habitFilter = v; render(); return; }
+
+  if (a === "openDay") { sheet = { kind: "day", k, tab: tab || "plans" }; renderSheet(); openDialog($("#sheet")); return; }
+  if (a === "openHabit") { sheet = { kind: "habit", id }; renderSheet(); openDialog($("#sheet")); return; }
+  if (a === "openGoal") { sheet = { kind: "goal", id }; renderSheet(); openDialog($("#sheet")); return; }
+  if (a === "sheetTab") { sheet.tab = tab; renderSheet(); return; }
+  if (a === "closeSheet") { closeDialog($("#sheet")); return; }
+
+  if (a === "togglePlan") {
+    editPlans(k, arr => { const p = arr.find(x => x.id === id); if (p) { p.done = b.checked; p.updatedAt = nowTs(); } });
+    refresh(); return;
+  }
+  if (a === "delPlan") {
+    editPlans(k, (arr, del) => {
+      const i = arr.findIndex(x => x.id === id);
+      if (i >= 0) { arr.splice(i, 1); del[k + ":" + id] = nowTs(); }
+    });
+    refresh(); return;
+  }
+  if (a === "planToTodo") {
+    const p = plansOf(k).find(x => x.id === id);
+    if (p) {
+      editTodos(l => l.unshift({ id: uid(), text: p.text, done: false, priority: "normal", due: k, goalId: "", note: "", createdAt: nowTs(), updatedAt: nowTs() }));
+      showToast("Copied to To-Do list");
+      refresh();
+    }
+    return;
+  }
+
+  /* Settings & Sync */
+  if (a === "openSettings") { renderSettings(); openDialog($("#settingsModal")); return; }
+  if (a === "openSettingsTab") { settingsTab = tab; renderSettings(); openDialog($("#settingsModal")); return; }
+  if (a === "settingsTab") { settingsTab = tab; renderSettings(); return; }
+  if (a === "closeSettings") { closeDialog($("#settingsModal")); return; }
+  if (a === "syncMode") {
+    syncCfg.mode = v;
+    saveSyncCfg();
+    if (v === "local") setSyncStatus("local", "Local only");
+    startFbPolling();
+    renderSettings(); return;
+  }
+  if (a === "syncNow") { runSync(true); return; }
+  if (a === "copyGistId") {
+    navigator.clipboard?.writeText(syncCfg.gistId).then(() => showToast("Gist ID copied")); return;
+  }
+  if (a === "disconnectSync") {
+    syncCfg = defaultSyncCfg();
+    saveSyncCfg();
+    setSyncStatus("local", "Local only");
+    startFbPolling();
+    showToast("Disconnected from cloud sync");
+    renderSettings(); return;
+  }
+  if (a === "setAccent") {
+    editMeta(m => { m.accent = v; });
+    renderSettings(); render(); return;
+  }
+  if (a === "exportJson") {
+    downloadFile(`rebuild-2027-backup-${today}.json`, JSON.stringify(docs, null, 2), "application/json");
+    showToast("JSON backup downloaded"); return;
+  }
+  if (a === "exportCsv") {
+    const habits = activeHabits();
+    const header = ["Date", "Mood", "Energy", "HabitsDone", "HabitsTotal", "FocusMin", "Highlight", "Journal"].join(",");
+    const rows = [];
+    Object.keys(docs).filter(x => x.startsWith("d-")).sort().forEach(docId => {
+      Object.entries(docs[docId].days || {}).sort().forEach(([dk, d]) => {
+        const csvEsc = s => `"${String(s ?? "").replace(/"/g, '""')}"`;
+        rows.push([
+          dk,
+          d.mood != null ? MOODS[d.mood][0] : "",
+          d.energy || "",
+          habits.filter(h => d.h?.[h.id]).length,
+          habits.length,
+          d.focusMin || 0,
+          csvEsc(d.highlight || ""),
+          csvEsc(d.journal || "")
+        ].join(","));
+      });
+    });
+    downloadFile(`rebuild-2027-log-${today}.csv`, [header, ...rows].join("\n"), "text/csv");
+    showToast("CSV log exported"); return;
+  }
+  if (a === "copySnapshot") {
+    navigator.clipboard?.writeText(JSON.stringify(docs)).then(() => showToast("JSON snapshot copied")); return;
+  }
+  if (a === "triggerImport") {
+    importMode = b.dataset.mode;
+    $("#importFile").click(); return;
+  }
+  if (a === "resetData") {
+    if (!confirm("Erase all local planner data? Export a backup first if you want to keep it.")) return;
+    docs = { version: 2, updatedAt: nowTs(), meta: defaultMeta(), todos: { items: [], deleted: {} } };
+    applyAccent();
+    saveLocal(false);
+    closeDialog($("#settingsModal"));
+    showToast("Planner reset");
+    refresh(); return;
+  }
+
+  /* Focus Timer */
+  if (a === "openTimer") { openDialog($("#timerModal")); renderTimer(); return; }
+  if (a === "closeTimer") { closeDialog($("#timerModal")); return; }
+  if (a === "timerPreset") {
+    clearInterval(timer.interval);
+    timer.running = false;
+    timer.mode = "focus";
+    timer.presetMin = Number(b.dataset.f);
+    timer.breakMin = Number(b.dataset.b);
+    timer.remaining = timer.presetMin * 60;
+    renderTimer(); return;
+  }
+  if (a === "timerToggle") {
+    if (timer.running) { clearInterval(timer.interval); timer.running = false; }
+    else startTimerTick();
+    renderTimer(); return;
+  }
+  if (a === "timerReset") {
+    clearInterval(timer.interval);
+    timer.running = false;
+    timer.remaining = (timer.mode === "focus" ? timer.presetMin : timer.breakMin) * 60;
+    renderTimer(); return;
+  }
+  if (a === "timerLogNow") {
+    editDay(today, d => { d.focusMin = (d.focusMin || 0) + timer.presetMin; });
+    showToast(`Logged ${timer.presetMin} focus minutes`);
+    refresh(); return;
+  }
+});
+
+document.addEventListener("submit", e => {
+  const f = e.target;
+  if (!f.dataset.f) return;
+  e.preventDefault();
+  const type = f.dataset.f;
+
+  if (type === "addTodo") {
+    const text = $("#newTodoText").value.trim();
+    if (!text) return;
+    const priority = $("#newTodoPrio")?.value || "normal";
+    const due = $("#newTodoDue")?.value || "";
+    const goalId = $("#newTodoGoal")?.value || "";
+    editTodos(l => l.unshift({ id: uid(), text, done: false, priority, due, goalId, note: "", createdAt: nowTs(), updatedAt: nowTs() }));
+    $("#newTodoText").value = "";
+    refresh(); return;
+  }
+  if (type === "editTodo") {
+    const id = f.dataset.id;
+    const text = $("#editTodoText").value.trim();
+    if (!text) return;
+    editTodos(l => {
+      const t = l.find(x => x.id === id);
+      if (t) {
+        t.text = text;
+        t.priority = $("#editTodoPrio").value;
+        t.due = $("#editTodoDue").value;
+        t.goalId = $("#editTodoGoal").value;
+        t.updatedAt = nowTs();
+      }
+    });
+    editingKey = null;
+    refresh(); return;
+  }
+  if (type === "addHabit") {
+    const name = $("#newHabitName").value.trim();
+    if (!name) return;
+    const target = Number($("#newHabitTarget").value) || 7;
+    editMeta(m => m.habits.push({ id: uid(), name, target, category: "", archived: false, updatedAt: nowTs() }));
+    $("#newHabitName").value = "";
+    refresh(); return;
+  }
+  if (type === "editHabit") {
+    const id = f.dataset.id;
+    const name = $("#ehName").value.trim();
+    if (!name) return;
+    editMeta(m => {
+      const h = m.habits.find(x => x.id === id);
+      if (h) { h.name = name; h.target = Number($("#ehTarget").value) || 7; h.category = $("#ehCat").value.trim(); h.updatedAt = nowTs(); }
+    });
+    closeDialog($("#sheet")); refresh(); return;
+  }
+  if (type === "addGoal") {
+    const title = $("#newGoalTitle").value.trim();
+    if (!title) return;
+    editMeta(m => m.goals.push({
+      id: uid(), title, p: 0,
+      category: $("#newGoalCat").value.trim(),
+      why: $("#newGoalWhy").value.trim(),
+      targetDate: $("#newGoalDate").value || "",
+      autoProgress: true, milestones: [], updatedAt: nowTs()
+    }));
+    showToast("Goal added"); refresh(); return;
+  }
+  if (type === "editGoal") {
+    const id = f.dataset.id;
+    const title = $("#egTitle").value.trim();
+    if (!title) return;
+    editMeta(m => {
+      const g = m.goals.find(x => x.id === id);
+      if (g) { g.title = title; g.category = $("#egCat").value.trim(); g.targetDate = $("#egDate").value || ""; g.why = $("#egWhy").value.trim(); g.updatedAt = nowTs(); }
+    });
+    closeDialog($("#sheet")); refresh(); return;
+  }
+  if (type === "addMs") {
+    const inp = f.querySelector("input");
+    const text = inp.value.trim();
+    if (!text) return;
+    const gid = f.dataset.gid;
+    editMeta(m => {
+      const g = m.goals.find(x => x.id === gid);
+      if (g) { g.milestones = g.milestones || []; g.milestones.push({ id: uid(), text, done: false }); syncGoalProgress(g); g.updatedAt = nowTs(); }
+    });
+    refresh(); return;
+  }
+  if (type === "addPlan") {
+    const text = f.querySelector("input[type=text]").value.trim();
+    if (!text) return;
+    const time = f.querySelector("input[type=time]").value || "";
+    const tag = f.querySelector("select").value || "";
+    editPlans(f.dataset.k, arr => arr.push({ id: uid(), text, time, tag, done: false, updatedAt: nowTs() }));
+    refresh(); return;
+  }
+  if (type === "saveGist") {
+    syncCfg.mode = "gist";
+    syncCfg.gistToken = $("#gistToken").value.trim();
+    syncCfg.gistId = $("#gistId").value.trim();
+    saveSyncCfg();
+    runSync(true); return;
+  }
+  if (type === "saveFirebase") {
+    syncCfg.mode = "firebase";
+    syncCfg.fbConfig = $("#fbConfig").value.trim();
+    syncCfg.fbKey = $("#fbKey").value.trim();
+    saveSyncCfg();
+    startFbPolling();
+    runSync(true); return;
+  }
+  if (type === "savePrefs") {
+    editMeta(m => {
+      m.name = $("#pName").value.trim();
+      m.word = $("#pWord").value.trim();
+      m.dailyQuote = $("#pQuote").value.trim();
+      m.weekStart = Number($("#pWeekStart").value);
+    });
+    showToast("Preferences saved");
+    closeDialog($("#settingsModal"));
+    refresh(); return;
+  }
+});
+
+const fieldTimers = {};
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el.id === "journalSearch") {
+    journalQuery = el.value;
+    const pos = el.selectionStart;
+    render();
+    const n = $("#journalSearch");
+    if (n) { n.focus(); n.setSelectionRange(pos, pos); }
+    return;
+  }
+  if (el.dataset.input === "goalRange") {
+    const id = el.dataset.id, val = Number(el.value);
+    editMeta(m => {
+      const g = m.goals.find(x => x.id === id);
+      if (g) { g.p = val; g.updatedAt = nowTs(); }
+    }, true);
+    const bar = el.closest("section")?.querySelector(".bar i");
+    if (bar) bar.style.width = val + "%";
+    const pct = el.closest("section")?.querySelector("span.num");
+    if (pct) pct.textContent = val + "%";
+    return;
+  }
+  if (el.dataset.input === "journal" || el.dataset.input === "highlight") {
+    const k = el.dataset.k, field = el.dataset.input, val = el.value;
+    const tKey = k + ":" + field;
+    clearTimeout(fieldTimers[tKey]);
+    fieldTimers[tKey] = setTimeout(() => {
+      editDay(k, d => { if (val) d[field] = val; else delete d[field]; }, true);
+    }, 500);
+    if (field === "journal") {
+      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      const metaLbl = el.parentElement?.querySelector("span.num");
+      if (metaLbl) metaLbl.textContent = `${words} word${words === 1 ? "" : "s"} · saves automatically`;
+    }
+  }
+});
+
+/* Keyboard shortcuts */
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input,textarea,select") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "1") location.hash = "#today";
+  else if (e.key === "2") location.hash = "#goals";
+  else if (e.key === "3") location.hash = "#calendar";
+  else if (e.key === "4") location.hash = "#year";
+  else if (e.key.toLowerCase() === "f") { openDialog($("#timerModal")); renderTimer(); }
+  else if (e.key.toLowerCase() === "s") { renderSettings(); openDialog($("#settingsModal")); }
+});
+
+["sheet", "settingsModal", "timerModal"].forEach(id => {
+  const dlg = document.getElementById(id);
+  dlg.addEventListener("cancel", e => { e.preventDefault(); closeDialog(dlg); });
+  dlg.addEventListener("click", e => { if (e.target === dlg) closeDialog(dlg); });
+});
+
+function route() {
+  const h = location.hash.slice(1);
+  page = ["today", "goals", "calendar", "year"].includes(h) ? h : "today";
+  editingKey = null;
+  render();
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+
+addEventListener("online", () => { if (syncCfg.mode !== "local") runSync(false); });
+addEventListener("offline", () => { if (syncCfg.mode !== "local") setSyncStatus("warn", "Offline · queued"); });
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    const curToday = keyOf(new Date());
+    if (curToday !== today) {
+      if (viewDay === today) viewDay = curToday;
+      today = curToday;
+      render();
+    }
+    if (syncCfg.mode !== "local") runSync(false);
+  }
+});
+
+/* ---------- Boot ---------- */
+loadLocal();
+const bootDate = new Date();
+calMonth = bootDate.getFullYear() < 2027 ? new Date(2027, 0, 1) : new Date(bootDate.getFullYear(), bootDate.getMonth(), 1);
+yearView = bootDate.getFullYear() < 2027 ? 2027 : bootDate.getFullYear();
+
+if (syncCfg.mode !== "local") {
+  setSyncStatus("ok", syncCfg.lastSync ? "Synced · " + timeAgo(syncCfg.lastSync) : "Connecting…");
+  runSync(false);
+  startFbPolling();
+} else {
+  setSyncStatus("local", "Local only");
+}
+
+route();
+
+/* Register PWA manifest & service worker only when hosted over HTTP/HTTPS */
+if (location.protocol === "https:" || location.protocol === "http:") {
+  const mLink = document.createElement("link");
+  mLink.rel = "manifest";
+  mLink.href = "./manifest.webmanifest";
+  document.head.appendChild(mLink);
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+}
+</script>
+</body>
+</html>

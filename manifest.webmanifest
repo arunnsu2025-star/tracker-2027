@@ -1,0 +1,19 @@
+{
+  "name": "Rebuild 2027 — Life Planner",
+  "short_name": "Rebuild 2027",
+  "description": "Personal daily tracker for tasks, habits, mood, focus time, goals, calendar plans, and yearly insights.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090709",
+  "theme_color": "#090709",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
